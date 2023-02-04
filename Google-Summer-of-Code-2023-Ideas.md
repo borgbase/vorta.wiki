@@ -26,13 +26,14 @@ To start coding, see the existing contributor guides for each project:
 These are tasks you can work on. Feel free to suggest others or find an open issue that interests you:
 
 ### Vorta (mentors: @real-yfprojects, @m3nu, @Hofer-Julian)
-- implement exclude GUI (see https://github.com/borgbase/vorta/issues/907)
-- Improve testing to cover major Borg versions
-- Improve test coverage in general
-- improve modularization
+- Implement exclude GUI (see [this issue](https://github.com/borgbase/vorta/issues/907)): Currently users exclude files by adding text rules, like `/tmp/cache/*.tmp`. Is is often confusing and we'd like to add a GUI, as well as pre-defined rules for it.
+- Improve testing to cover major Borg versions: Currently we test on static files. This task would improve testing to run on multiple actual Borg versions. This is becoming an issue because we support 3 major Borg versions by now.
+- Improve test coverage in general: This task would aim to increase the coverage output by the `coverage` tool from ~65% to ~75 to 80%
+- Error handling and report dialog/wizard: Sometimes error messages show the whole traceback in the GUI. This task would add a dialog for it and an option to report it on Github.
+- Implement quick start wizard for new users (large task): Often users aren't sure how to get started. If Vorta starts without existing settings, it could show a wizard that explains and asks users how they would like to get started with their backups.
+- Remove Paramiko dependency (easy task): It's easy to add a dependency but hard to remove it. We found that it's not really essential for our application to parse each SSH key a user has. So this task would remove Paramiko and just do a rudimentary check to see if a file is a private SSH key. See [this issue](https://github.com/borgbase/vorta/issues/1559).
+- Improve modularization
 - improve GUI (profile sidebar, file search in diff view, summary footer in source view, ... i have an extended list on my machine)
-- Implement quick start wizard for new users
-- error handling and report dialog/wizard
 - run backups as root
 
 ### Borg (mentors: @m3nu, backup mentor: @ThomasWaldmann)
