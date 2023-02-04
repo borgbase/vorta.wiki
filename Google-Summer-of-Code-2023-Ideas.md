@@ -53,7 +53,12 @@ Mentor: @witten
   * Skills required/preferred: Python, Linux, relational database administration basics (especially SQLite)
   * Expected size of project: ~185 hours
   * Rating: medium
-  * Additional information:  See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/295).
+  * Additional information: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/295).
+* Perform ZFS filesystem snapshots:
+  * Description / expected outcome: borgmatic creates backup archives by reading a collection of files on a filesystem. However, this can result in inconsistent backups if the files change as borgmatic/Borg are reading them, which may pose problems for some users / use cases. A common solution today is to take advantage of the snapshotting capabilities of various filesystems like ZFS to produce a consistent view of the filesystem from a particular point in time, but those snapshots are not natively integrated with borgmatic. So, as part of this project, implemented native ZFS support in borgmatic such that a snapshot is created before backups occur and then the snapshot is removed / cleanup after backups. This should ideally be integrated with borgmatic via a new general-purpose filesystem snapshotting hook internal API (analogous to the existing database hook internal API already in place) so that subsequent projects can support other filesystems. Additionally, update the documentation and tests accordingly.
+  * Expected size of project: ~225 hours
+  * Rating: hard
+  * Additional information: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/261).
 
 Also see [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0).
 
