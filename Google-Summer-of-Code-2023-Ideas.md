@@ -1,12 +1,12 @@
 ## About us
 
-This idea page is for multiple Borg-related projects listed below. Borg is a Python-based backup tool. Borgmatic is a CLI wrapper for it that keeps settings and runs pre- and post-backup tasks. Vorta is a desktop GUI for Borg. See each repo here:
+This idea page is for multiple Borg-related projects listed below. In short what each project does:
 
-- https://github.com/borgbackup/borg/
-- https://github.com/borgbase/vorta/ (this repo)
-- https://github.com/borgbase/ansible-role-borgbackup
-- https://github.com/borgmatic-collective/borgmatic
-- https://github.com/borgmatic-collective/docker-borgmatic
+- Borg is a Python-based backup tool. You can use it to keep versions of your folders in a "repository". It will also compress, encrypt and deduplicate those files. [Repository for Borg](https://github.com/borgbackup/borg/)
+- Borgmatic is a CLI wrapper for it that keeps settings and runs pre- and post-backup tasks. It basically helps manage your Borg repos, settings and tasks that go with it. It also deals with monitoring. [Repository for Borgmatic](https://github.com/borgmatic-collective/borgmatic)
+- Vorta is a desktop GUI for Borg. It sits in your task bar and runs backups in the background. You can also use it to view and restore different versions of your files. [Repository for Vorta(https://github.com/borgbase/vorta/)
+
+In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-borgbackup) and a [Docker image](https://github.com/borgmatic-collective/docker-borgmatic) to make installing Borg and Borgmatic easier on servers. 
 
 **Technologies used**: All projects use Python as main language. Vorta also relies on Qt for the GUI parts. If you're interested in devops/deployment, we also have an [Ansible role](https://github.com/borgbase/ansible-role-borgbackup) and a [Docker repo](https://github.com/borgmatic-collective/docker-borgmatic).
 
