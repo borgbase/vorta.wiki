@@ -14,7 +14,9 @@ In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-b
 
 These are tasks you can work on. Feel free to suggest others or find an open issue that interests you:
 
-### Vorta (mentors: @real-yfprojects, @m3nu, @Hofer-Julian)
+### Vorta
+Mentors: @real-yfprojects, @m3nu, @Hofer-Julian
+
 - Implement exclude GUI (see [this issue](https://github.com/borgbase/vorta/issues/907)): Currently users exclude files by adding text rules, like `/tmp/cache/*.tmp`. Is is often confusing and we'd like to add a GUI, as well as pre-defined rules for it.
 - Improve testing to cover major Borg versions: Currently we test on static files. This task would improve testing to run on multiple actual Borg versions. This is becoming an issue because we support 3 major Borg versions by now.
 - Improve test coverage in general: This task would aim to increase the coverage output by the `coverage` tool from ~65% to ~75 to 80%
@@ -25,12 +27,16 @@ These are tasks you can work on. Feel free to suggest others or find an open iss
 - Improve GUI (profile sidebar, file search in diff view, summary footer in source view, ... i have an extended list on my machine)
 - Run backups as root: Vorta was first built for user backups. Some users also want to run it as root and backup the whole system. There are minor blocking issues to achieve this. This task would resolve those and write documentation for it. This is a large task that needs additional Linux knowledge.
 
-### Borg (mentors: @m3nu, backup mentor: @ThomasWaldmann)
+### Borg
+Mentors: @m3nu, backup mentor: @ThomasWaldmann
+
 - Releases and tests: build releases in Docker? Uses full VMs currently
 - Any issue tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 - [Borg import tool](https://github.com/borgbackup/borg-import/): support additional hardlink-based tools
 
-### Borgmatic (mentors: @witten)
+### Borgmatic
+Mentor: @witten
+
 - See [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0)
 
 ### All projects:
