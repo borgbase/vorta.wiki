@@ -31,9 +31,13 @@ Mentors: @real-yfprojects, @m3nu, @Hofer-Julian
 ### Borg
 Mentors: @m3nu, backup mentor: @ThomasWaldmann
 
-- Releases and tests: build releases in Docker? Uses full VMs currently
-- Any issue tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
-- [Borg import tool](https://github.com/borgbackup/borg-import/): support additional hardlink-based tools
+- Expand [Borg import tool](https://github.com/borgbackup/borg-import/): This is a large task, but doesn't require in-depth Borg knowledge. It would involve adding support for additional hardlink-based backup tools. So those users can migrate their existing backups into Borg. See [this issue](https://github.com/borgbackup/borg/issues/4426).
+- Add `--format` option to `borg diff` command: The similar `borg list` command already has a format option. This small task would add the same to `borg diff`. See [this issue](https://github.com/borgbackup/borg/issues/4634).
+- Add return code to JSON output: Borg has an option to format its output as JSON. This is used by supporting tools, like Vorta. This small task would add the return code to the JSON output for all commands. See [this issue](https://github.com/borgbackup/borg/issues/7318)
+- Update shell completions for Borg v2: For the next release of Borg, a few commands have changed subtly. This small task would update shell completions for popular shells, like Zsh. You should be familiar with shells or willing to learn about it. See [this issue](https://github.com/borgbackup/borg/issues/7011)
+- Comparison with other backup tools: This would help users decide on the backup tool to use. Naturally there is no single best option for all use cases. This large task includes less programming and more research and qualitative work. You may need to write some scripts for benchmarking. Some work on this was already done for [our docs](https://docs.borgbase.com/setup/) and a [recent benchmark](https://github.com/borgbase/benchmarks). More on [this issue](https://github.com/borgbackup/borg/issues/1364).
+- Update intro video (docs): Borg's [website](https://borgbackup.readthedocs.io/en/stable/) shows a quick intro video that demonstrates how Borg works at a high level. There was already some work to automate the creation of this video, but still needs an update to cover the upcoming v2 release. See [this issue](https://github.com/borgbackup/borg/issues/6303)
+- Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
 ### Borgmatic
 Mentor: @witten
