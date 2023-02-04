@@ -12,7 +12,7 @@ This idea page is for multiple Borg-related projects listed below. Borg is a Pyt
 
 ## Contact
 
-If you are interested in working on one of our projects, respond here, or join the [IRC chat](https://matrix.to/#/#vorta:matrix.org). Most mentors are based near the GMT time zone.
+If you are interested in working on one of our projects, respond [here](https://github.com/borgbase/vorta/issues/1575), or join the [IRC chat](https://matrix.to/#/#vorta:matrix.org). Most mentors are based near the GMT time zone.
 
 ## Getting Started
 
