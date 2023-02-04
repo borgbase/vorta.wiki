@@ -10,17 +10,6 @@ This idea page is for multiple Borg-related projects listed below. Borg is a Pyt
 
 **Technologies used**: All projects use Python as main language. Vorta also relies on Qt for the GUI parts. If you're interested in devops/deployment, we also have an [Ansible role](https://github.com/borgbase/ansible-role-borgbackup) and a [Docker repo](https://github.com/borgmatic-collective/docker-borgmatic).
 
-## Contact
-
-If you are interested in working on one of our projects, respond [here](https://github.com/borgbase/vorta/issues/1575), or join the [IRC chat](https://matrix.to/#/#vorta:matrix.org). Most mentors are based near the GMT time zone.
-
-## Getting Started
-
-To start coding, see the existing contributor guides for each project:
-- [Vorta](https://vorta.borgbase.com/contributing/)
-- [Borg Backup](https://borgbackup.readthedocs.io/en/stable/development.html)
-- [Borgmatic](https://torsion.org/borgmatic/#support-and-contributing)
-
 ## Project Ideas
 
 These are tasks you can work on. Feel free to suggest others or find an open issue that interests you:
@@ -47,4 +36,16 @@ These are tasks you can work on. Feel free to suggest others or find an open iss
 ### All projects:
 - Work on any open issue (especially "good first issue" and "help wanted"
 
-To suggest other ideas or get in touch, please reply below. More about GSoC: https://summerofcode.withgoogle.com/
+## Getting Started
+
+To start coding, see the existing contributor guides for each project:
+- [Vorta](https://vorta.borgbase.com/contributing/)
+- [Borg Backup](https://borgbackup.readthedocs.io/en/stable/development.html)
+- [Borgmatic](https://torsion.org/borgmatic/#support-and-contributing)
+
+## Contact
+
+If you are interested in working on one of our projects and tasks, respond [here](https://github.com/borgbase/vorta/issues/1575), or join the [IRC chat](https://matrix.to/#/#vorta:matrix.org). Most mentors are based near the GMT time zone.
+
+## Resources
+- More about GSoC: https://summerofcode.withgoogle.com/
