@@ -57,6 +57,8 @@ To start coding, see the existing contributor guides for each project:
 - [Borg Backup](https://borgbackup.readthedocs.io/en/stable/development.html)
 - [Borgmatic](https://torsion.org/borgmatic/#support-and-contributing)
 
+Before working on an issue, please comment and make sure it's assigned to you, so no duplicate work is done. Also outline *how* you plan on solving the issue, so you are on the right track from the start.
+
 ## Contact
 
 If you are interested in working on one of our projects and tasks, respond [here](https://github.com/borgbase/vorta/issues/1575), or join the [IRC chat](https://matrix.to/#/#vorta:matrix.org). Most mentors are based near the GMT time zone.
