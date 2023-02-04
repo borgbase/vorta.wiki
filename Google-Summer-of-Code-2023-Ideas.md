@@ -44,8 +44,11 @@ Mentor: @witten
 
 - See [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0)
 
-### All projects:
-- Work on any open issue (especially "good first issue" and "help wanted"
+### DevOps and Packaging
+For our [Ansible role](https://github.com/borgbase/ansible-role-borgbackup):
+- Add Systemd timer in addition to Cron timer: Our role currently installs a cron file to run regular backup tasks. As more distributions move to use Systemd, it makes sense to move more flexible Systemd timers for scheduling backups and checking tasks. This is a small task. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/31)
+- Add more validations to Molecule tests: This is a medium-sized task that needs some Ansible and Linux knowledge. We already use Molecule to test this role, but only do a few basic validations. This task would add more validations and maybe run a local backup to make sure the role works well. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/33) for more.
+- Add support for reduced priority: This is a bit related to the "Add Systemd timer" task. As you may know, it's possible to set a NICE level for Linux processes to reduce their priority. In addition Systemd supports setting CPU and IO limits. This small to medium task would add support for running backups with a reduced priority to the Ansible role. The benefit would be that backups can run in the background without interfering with normal server operation. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/52) for more.
 
 ## Getting Started
 
