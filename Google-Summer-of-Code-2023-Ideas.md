@@ -17,8 +17,8 @@ These are tasks you can work on. Feel free to suggest others or find an open iss
 ### Vorta
 Mentors: @real-yfprojects, @m3nu, @Hofer-Julian
 
-- Implement exclude GUI (see [this issue](https://github.com/borgbase/vorta/issues/907)): Currently users exclude files by adding text rules, like `/tmp/cache/*.tmp`. Is is often confusing and we'd like to add a GUI, as well as pre-defined rules for it.
-- Collect default exclusions. This is related to the above task. It would include creating a list of sensible default files to exclude. Possible grouped, so users can choose to enable parts of them. This would be per-OS and per-app. Part of the work was already started [here](https://github.com/borgbase/vorta/issues/907#issuecomment-1282309557)
+- Implement exclude GUI (see [this issue](https://github.com/borgbase/vorta/issues/907)): Currently users exclude files by adding text rules, like `/tmp/cache/*.tmp`. Is is often confusing and we'd like to add a GUI, as well as pre-defined rules for it. Suggested steps: Decide on way to store exclusions, do mockup of GUI (partly done), implement as Qt UI file, implement parsing exclusion rules to Borg input.
+- Collect default exclusions. This is related to the above "Exclude GUI" task. It would include creating a list of sensible default files to exclude. Possible grouped, so users can choose to enable parts of them. This would be per-OS and per-app. Part of the work was already started [here](https://github.com/borgbase/vorta/issues/907#issuecomment-1282309557)
 - Improve testing to cover major Borg versions: Currently we test on static files. This task would improve testing to run on multiple actual Borg versions. This is becoming an issue because we support 3 major Borg versions by now.
 - Improve test coverage in general: This task would aim to increase the coverage output by the `coverage` tool from ~65% to ~75 to 80%
 - Error handling and report dialog/wizard: Sometimes error messages show the whole traceback in the GUI. This task would add a dialog for it and an option to report it on Github.
