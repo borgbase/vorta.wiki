@@ -42,7 +42,14 @@ Mentors: @m3nu, backup mentor: @ThomasWaldmann
 ### Borgmatic
 Mentor: @witten
 
-- See [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0)
+* Restore a database backup to a different database or server:
+  * Description / expected outcome: Today, borgmatic supports creating database backups and restoring those backups to the same database. However, this doesn't support use cases likes: 1. Running a test restore to another database or server without impacting the production database, or 2. In the event of a database loss, restoring a database to a newly created replacement server with a different hostname and/or credentials. So as part of this project, add command-line support to borgmatic's restore action to override the restored database name, hostname, port username, password, etc. and plumb those values through to the restore commands. Additionally, update the existing documentation and tests for these enhancements.
+  * Skills required/preferred: Python, relational database basics (PostgreSQL and/or MySQL/MariaDB)
+  * Expected size of project: ~175 hours
+  * Rating: medium
+  * Additional information: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/326).
+
+Also see [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0).
 
 ### DevOps and Packaging
 For our [Ansible role](https://github.com/borgbase/ansible-role-borgbackup):
