@@ -6,7 +6,7 @@ This idea page is for multiple Borg-related projects listed below. In short what
 - **Borgmatic** is a CLI wrapper for it that keeps settings and runs pre- and post-backup tasks. It basically helps manage your Borg repos, settings and tasks that go with it. It also deals with monitoring. [Repository for Borgmatic](https://github.com/borgmatic-collective/borgmatic)
 - **Vorta** is a desktop GUI for Borg. It sits in your task bar and runs backups in the background. You can also use it to view and restore different versions of your files. [Repository for Vorta](https://github.com/borgbase/vorta/)
 
-In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-borgbackup) and a [Docker image](https://github.com/borgmatic-collective/docker-borgmatic) to make installing Borg and Borgmatic easier on servers. 
+In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-borgbackup) and a [Docker image](https://github.com/borgmatic-collective/docker-borgmatic) to make installing Borg and Borgmatic easier on servers.
 
 **Technologies used**: All projects use Python as main language. Vorta also relies on Qt for the GUI parts. The devops tasks use Ansible and Docker.
 
@@ -15,7 +15,7 @@ In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-b
 These are tasks you can work on. Feel free to suggest others or find an open issue that interests you:
 
 ### Vorta
-Mentors: @real-yfprojects, @m3nu, @Hofer-Julian
+Mentors: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
 
 - Implement exclude GUI (see [this issue](https://github.com/borgbase/vorta/issues/907)): Currently users exclude files by adding text rules, like `/tmp/cache/*.tmp`. Is is often confusing and we'd like to add a GUI, as well as pre-defined rules for it. Suggested steps: Decide on way to store exclusions, do mockup of GUI (partly done), implement as Qt UI file, implement parsing exclusion rules to Borg input.
 - Collect default exclusions. This is related to the above "Exclude GUI" task. It would include creating a list of sensible default files to exclude. Possible grouped, so users can choose to enable parts of them. This would be per-OS and per-app. Part of the work was already started [here](https://github.com/borgbase/vorta/issues/907#issuecomment-1282309557)
@@ -29,7 +29,7 @@ Mentors: @real-yfprojects, @m3nu, @Hofer-Julian
 - TBC: Improve GUI (profile sidebar, file search in diff view, summary footer in source view, ... i have an extended list on my machine)
 
 ### Borg
-Mentors: @m3nu, backup mentor: @ThomasWaldmann
+Mentors: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
 
 - Expand [Borg import tool](https://github.com/borgbackup/borg-import/): This is a large task, but doesn't require in-depth Borg knowledge. It would involve adding support for additional hardlink-based backup tools. So those users can migrate their existing backups into Borg. See [this issue](https://github.com/borgbackup/borg/issues/4426).
 - Add `--format` option to `borg diff` command: The similar `borg list` command already has a format option. This small task would add the same to `borg diff`. See [this issue](https://github.com/borgbackup/borg/issues/4634).
@@ -40,7 +40,7 @@ Mentors: @m3nu, backup mentor: @ThomasWaldmann
 - Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
 ### Borgmatic
-Mentor: @witten
+Mentor: [@witten](https://github.com/witten)
 
 * Restore a database backup to a different database or server:
   * Description / expected outcome: Today, borgmatic supports creating database backups and restoring those backups to the same database. However, this doesn't support use cases likes: 1. Running a test restore to another database or server without impacting the production database, or 2. In the event of a database loss, restoring a database to a newly created replacement server with a different hostname and/or credentials. So as part of this project, add command-line support to borgmatic's restore action to override the restored database name, hostname, port username, password, etc. and plumb those values through to the restore commands. Additionally, update the existing documentation and tests for these features.
@@ -70,7 +70,7 @@ Mentor: @witten
 Also see [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0).
 
 ### DevOps and Packaging
-For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) (mentor: @grantbevis)
+For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) (mentor: [@grantbevis](https://github.com/grantbevis))
 - Remove antiquated msmtp and ntfy images and update documentation to reflect this: This has been a point of confusion for users for many years and recently we started including apprise which fulfills the duty of both msmtp and ntfy in a simpler package
 - Create a minimal/extended docker image setup: A recentish request to have a minimal no-frills base image and then an extended docker image with more tools included. I think we would also include the ability to provide a variable containing a string of additional packages users would like installed. This would then be processed during entry.sh and install any additional tools users wish.
 - Add CI for the docker images including linting (hadolint) and test builds as we currently only utilise CD to deploy the image to GitHub/Docker Hub registries: Might be worth investigating if we could run the borgmatic unit/integration tests using the docker-borgmatic image as I don't think it does currently @witten ?
