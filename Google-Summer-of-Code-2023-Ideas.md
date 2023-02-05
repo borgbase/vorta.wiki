@@ -1,4 +1,4 @@
-## About us
+# About us
 
 This idea page is for multiple Borg-related projects listed below. In short what each project does:
 
@@ -10,25 +10,58 @@ In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-b
 
 **Technologies used**: All projects use Python as main language. Vorta also relies on Qt for the GUI parts. The devops tasks use Ansible and Docker.
 
-## Project Ideas
+# Project Ideas
 
 These are tasks you can work on. Feel free to suggest others or find an open issue that interests you:
 
-### Vorta
-Mentors: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+## Vorta
 
-- Implement exclude GUI (see [this issue](https://github.com/borgbase/vorta/issues/907)): Currently users exclude files by adding text rules, like `/tmp/cache/*.tmp`. Is is often confusing and we'd like to add a GUI, as well as pre-defined rules for it. Suggested steps: Decide on way to store exclusions, do mockup of GUI (partly done), implement as Qt UI file, implement parsing exclusion rules to Borg input.
-- Collect default exclusions. This is related to the above "Exclude GUI" task. It would include creating a list of sensible default files to exclude. Possible grouped, so users can choose to enable parts of them. This would be per-OS and per-app. Part of the work was already started [here](https://github.com/borgbase/vorta/issues/907#issuecomment-1282309557)
-- Improve testing to cover major Borg versions: Currently we test on static files. This task would improve testing to run on multiple actual Borg versions. This is becoming an issue because we support 3 major Borg versions by now.
-- Improve test coverage in general: This task would aim to increase the coverage output by the `coverage` tool from ~65% to ~75 to 80%
-- Error handling and report dialog/wizard: Sometimes error messages show the whole traceback in the GUI. This task would add a dialog for it and an option to report it on Github.
-- Implement quick start wizard for new users (large task): Often users aren't sure how to get started. If Vorta starts without existing settings, it could show a wizard that explains and asks users how they would like to get started with their backups.
-- Remove Paramiko dependency (easy task): It's easy to add a dependency but hard to remove it. We found that it's not really essential for our application to parse each SSH key a user has. So this task would remove Paramiko and just do a rudimentary check to see if a file is a private SSH key. See [this issue](https://github.com/borgbase/vorta/issues/1559).
+### Implement exclude GUI
+**Difficulty**: Medium-hard<br />
+**Length**: 175 hours<br />
+**Description**: Currently users exclude files by adding text rules, like `/tmp/cache/*.tmp`. Is is often confusing and we'd like to add a GUI, as well as pre-defined rules for it. E.g. one could choose to exclude common macOS cache files.<br />
+**Task outline**: Create a list of sensible default files to exclude. Possible grouped, so users can choose to enable parts of them. Decide on way to store exclusions, do mockup of GUI (partly done), implement as Qt UI file, implement parsing exclusion rules to Borg input.<br />
+**Additional details**: See [this issue](https://github.com/borgbase/vorta/issues/907) for discussions about the GUI part and [here](https://github.com/borgbase/vorta/issues/907#issuecomment-1282309557) for suggested exclusion rules.<br />
+**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+
+### Error handling and report dialog/wizard
+**Difficulty**: Medium<br />
+**Length**: 90 hours<br />
+**Description**: Sometimes error messages show the whole traceback in the GUI. This task would add a dialog for it and an option to report it on Github.<br />
+**Task outline**: There is already some code to catch errors and display a simple dialog. This task would ensure we also catch long Borg errors (maybe via return code) and extend the error dialog by hiding the detailed error description.<br />
+**Additional details**: TODO<br />
+**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+
+### Remove Paramiko dependency
+**Difficulty**: Easy<br />
+**Length**: 25 hours<br />
+**Description**: It's easy to add a dependency but hard to remove it. We found that it's not really essential for our application to parse each SSH key a user has. So this task would remove Paramiko and just do a rudimentary check to see if a file is a private SSH key.<br />
+**Task outline**: You will first research and confirm the format of OpenSSH keys. Then build a function to identify one, given a file path. Then use this function in place of Paramiko. Also includes test cases for all steps.<br />
+**Additional details**: See [this issue](https://github.com/borgbase/vorta/issues/1559)<br />
+**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+
+### Improve Test Coverage
+**Difficulty**: Medium<br />
+**Length**: 90 hours<br />
+**Description**: It's fun to add new features, but the actual work is maintaining them over time, as the code around it changes. This task would aim to increase the coverage output by the `coverage` tool from ~65% to ~80% by cleaning up existing tests, using parameterization and adding more unit tests (as opposted to higher-level integration tests we use now.<br />
+**Task outline**: You will look at each Vorta package and module to find corresponding existing tests. Then use consistent file naming for existing tests and add missing tests (especially unit tests).<br />
+**Additional details**: TODO<br />
+**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+
+### Test on live Borg binary
+**Difficulty**: Medium<br />
+**Length**: 175 hours<br />
+**Description**: Currently we test on static mock files of Borg JSON output. That means our tests don't actually run Borg, but take some existing output. This is not optimal because we already support 3 major Borg versions and can only add mock files for one. This task would improve testing to run on multiple actual Borg versions/binaries. <br />
+**Task outline**: You will build a testing utility that can run a Vorta tests on multiple versions of Borg. Maybe using Tox or some kind of script. (TODO: Expand)<br />
+**Additional details**: TODO<br />
+**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+
+### Other tasks (to expand)
 - Run backups as root: Vorta was first built for user backups. Some users also want to run it as root and backup the whole system. There are minor blocking issues to achieve this. This task would resolve those and write documentation for it. This is a large task that needs additional Linux knowledge.
 - TBC: Improve modularization
 - TBC: Improve GUI (profile sidebar, file search in diff view, summary footer in source view, ... i have an extended list on my machine)
 
-### Borg
+## Borg
 Mentors: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
 
 - Expand [Borg import tool](https://github.com/borgbackup/borg-import/): This is a large task, but doesn't require in-depth Borg knowledge. It would involve adding support for additional hardlink-based backup tools. So those users can migrate their existing backups into Borg. See [this issue](https://github.com/borgbackup/borg/issues/4426).
@@ -40,14 +73,18 @@ Mentors: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](http
 - Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
 ### Borgmatic
-Mentor: [@witten](https://github.com/witten)
+Mentor:
 
-* Restore a database backup to a different database or server:
-  * Description / expected outcome: Today, borgmatic supports creating database backups and restoring those backups to the same database. However, this doesn't support use cases likes: 1. Running a test restore to another database or server without impacting the production database, or 2. In the event of a database loss, restoring a database to a newly created replacement server with a different hostname and/or credentials. So as part of this project, add command-line support to borgmatic's restore action to override the restored database name, hostname, port username, password, etc. and plumb those values through to the restore commands. Additionally, update the existing documentation and tests for these features.
-  * Skills required/preferred: Python, Linux, relational database administration basics (PostgreSQL and/or MySQL/MariaDB)
-  * Expected size of project: ~175 hours
-  * Rating: easy
-  * Additional information: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/326).
+### Restore a database backup to a different database or server
+**Difficulty**: Easy<br />
+**Length**: 175 hours<br />
+**Skills required**: Python, Linux, relational database administration basics (PostgreSQL and/or MySQL/MariaDB)<br />
+**Description**: Today, borgmatic supports creating database backups and restoring those backups to the same database. However, this doesn't support use cases likes: 1. Running a test restore to another database or server without impacting the production database, or 2. In the event of a database loss, restoring a database to a newly created replacement server with a different hostname and/or credentials.<br />
+**Task outline**: Add command-line support to borgmatic's restore action to override the restored database name, hostname, port username, password, etc. and plumb those values through to the restore commands. Additionally, update the existing documentation and tests for these features.<br />
+**Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/326)<br />
+**Possible mentors**: [@witten](https://github.com/witten)
+
+
 * Backup and restore SQLite databases:
   * Description / expected outcome: borgmatic supports creating database backups and restoring those backups for a handful of database types: PostgreSQL, MySQL/MariaDB, and MongoDB. But many users run applications against SQLite databases which, while lighter weight and lacking a daemon process, still are subject to many of the same consistency concerns that a more full-fledged database system has. Therefore, as part of this project, implement a borgmatic SQLite database hook (modeled after one of the existing database hooks) so that users can dump and restore consistent SQLite database snapshots with borgmatic. Additionally, update the existing documentation and tests accordingly.
   * Skills required/preferred: Python, Linux, relational database administration basics (especially SQLite)
