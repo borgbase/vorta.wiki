@@ -10,9 +10,11 @@ In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-b
 
 **Technologies used**: All projects use Python as main language. Vorta also relies on Qt for the GUI parts. The devops tasks use Ansible and Docker.
 
+
 # Project Ideas
 
-These are tasks you can work on. Feel free to suggest others or find an open issue that interests you:
+These are tasks you can work on. You can combine any number of tasks, so they add up to a full- or part time project. You can also suggest your own tasks to supplement the ones below. Especially if they are related. Keep in mind that this is not about picking the easiest tasks, but learning something that will be useful later.
+
 
 ## Vorta
 
@@ -155,12 +157,13 @@ Also see [good first issues](https://projects.torsion.org/borgmatic-collective/b
 
 
 ## DevOps and Packaging
-For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) (mentor: [@grantbevis](https://github.com/grantbevis))
+For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) and [Ansible role](https://github.com/borgbase/ansible-role-borgbackup)
 
 
 ### Create a minimal/extended docker image setup
 **Difficulty**: Medium<br />
-**Length**: 175 hours<br />
+**Length**: 90 hours<br />
+**Skills required**: Docker, Linux, Shell<br />
 **Description**: A recentish request to have a minimal no-frills base image and then an extended docker image with more tools included. I think we would also include the ability to provide a variable containing a string of additional packages users would like installed. This would then be processed during entry.sh and install any additional tools users wish.<br />
 **Task outline**: Develop new multi-stage Docker file and add build workflow based on Github Actions<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/6303)<br />
@@ -169,6 +172,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 ### Remove antiquated msmtp and ntfy images
 **Difficulty**: Easy<br />
 **Length**: 25 hours<br />
+**Skills required**: Docker, Linux, Shell<br />
 **Description**: This has been a point of confusion for users for many years and recently we started including apprise which fulfills the duty of both msmtp and ntfy in a simpler package<br />
 **Task outline**: Remove those applications, update documentation and prepare a release to notify users about it.<br />
 **Additional details**: - <br />
@@ -177,17 +181,39 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 ### Add CI for the docker images
 **Difficulty**: Medium<br />
 **Length**: 90 hours<br />
+**Skills required**: Docker, Linux, Shell<br />
 **Description**: Add linting (hadolint) and test builds as we currently only utilise CD to deploy the image to GitHub/Docker Hub registries: Might be worth investigating if we could run the borgmatic unit/integration tests using the docker-borgmatic image as I don't think it does currently @witten ?<br />
 **Task outline**: Research Docker linting and testing best-practices and see how similar projects are dealing with it. Then add the same to our release process, likely using Github Actions, but staying platform agnostic where possible.<br />
 **Additional details**: - <br />
 **Possible mentor**: [@grantbevis](https://github.com/grantbevis)
 
+### Add Systemd timer in addition to Cron timer
+**Difficulty**: Easy<br />
+**Length**: 45 hours<br />
+**Skills required**: Ansible, Linux, Systemd<br />
+**Description**: Our role currently installs a cron file to run regular backup tasks. As more distributions move to use Systemd, it makes sense to move more flexible Systemd timers for scheduling backups and checking tasks.<br />
+**Task outline**: Write a Systemd timer- and service file. Test it on a live system. Then add Ansible tasks to install it and ensure it passes tests.<br />
+**Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/31)<br />
+**Possible mentor**: [@m3nu](https://github.com/m3nu)
 
+### Add support for reduced NICE priority
+**Difficulty**: Medium<br />
+**Length**: 45 hours<br />
+**Skills required**: Ansible, Linux, Systemd<br />
+**Description**: This is a bit related to the "Add Systemd timer" task. As you may know, it's possible to set a NICE level for Linux processes to reduce their priority. In addition Systemd supports setting CPU and IO limits. This small to medium task would add support for running backups with a reduced priority to the Ansible role. The benefit would be that backups can run in the background without interfering with normal server operation.<br />
+**Task outline**: Research and test options to set NICE priority with Cron and Systemd. Then adjust Ansible playbooks and templates and add documentation for it.<br />
+**Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/52)<br />
+**Possible mentor**: [@m3nu](https://github.com/m3nu)
 
-For our [Ansible role](https://github.com/borgbase/ansible-role-borgbackup):
-- Add Systemd timer in addition to Cron timer: Our role currently installs a cron file to run regular backup tasks. As more distributions move to use Systemd, it makes sense to move more flexible Systemd timers for scheduling backups and checking tasks. This is a small task. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/31)
-- Add more validations to Molecule tests: This is a medium-sized task that needs some Ansible and Linux knowledge. We already use Molecule to test this role, but only do a few basic validations. This task would add more validations and maybe run a local backup to make sure the role works well. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/33) for more.
-- Add support for reduced priority: This is a bit related to the "Add Systemd timer" task. As you may know, it's possible to set a NICE level for Linux processes to reduce their priority. In addition Systemd supports setting CPU and IO limits. This small to medium task would add support for running backups with a reduced priority to the Ansible role. The benefit would be that backups can run in the background without interfering with normal server operation. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/52) for more.
+### Add more validations to Molecule tests
+**Difficulty**: Medium<br />
+**Length**: 75 hours<br />
+**Skills required**: Ansible, Molecule, Docker, Linux<br />
+**Description**: We already use Molecule to test this role, but only do a few basic validations. This task would add more validations and maybe run a local backup to make sure the role works well.<br />
+**Task outline**: Research how verification is done at similar projects. Then make a list of things we like to test. Then see which ones we *can* test in the context of a Docker test.<br />
+**Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/33) for more.<br />
+**Possible mentor**: [@m3nu](https://github.com/m3nu)
+
 
 # Getting Started
 
