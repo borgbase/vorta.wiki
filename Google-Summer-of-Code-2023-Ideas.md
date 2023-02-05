@@ -70,6 +70,12 @@ Mentor: @witten
 Also see [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0).
 
 ### DevOps and Packaging
+For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) (mentor: @grantbevis)
+- Remove antiquated msmtp and ntfy images and update documentation to reflect this: This has been a point of confusion for users for many years and recently we started including apprise which fulfills the duty of both msmtp and ntfy in a simpler package
+- Create a minimal/extended docker image setup: A recentish request to have a minimal no-frills base image and then an extended docker image with more tools included. I think we would also include the ability to provide a variable containing a string of additional packages users would like installed. This would then be processed during entry.sh and install any additional tools users wish.
+- Add CI for the docker images including linting (hadolint) and test builds as we currently only utilise CD to deploy the image to GitHub/Docker Hub registries: Might be worth investigating if we could run the borgmatic unit/integration tests using the docker-borgmatic image as I don't think it does currently @witten ?
+
+
 For our [Ansible role](https://github.com/borgbase/ansible-role-borgbackup):
 - Add Systemd timer in addition to Cron timer: Our role currently installs a cron file to run regular backup tasks. As more distributions move to use Systemd, it makes sense to move more flexible Systemd timers for scheduling backups and checking tasks. This is a small task. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/31)
 - Add more validations to Molecule tests: This is a medium-sized task that needs some Ansible and Linux knowledge. We already use Molecule to test this role, but only do a few basic validations. This task would add more validations and maybe run a local backup to make sure the role works well. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/33) for more.
