@@ -178,7 +178,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 **Description**: Today, borgmatic supports creating database backups and restoring those backups to the same database. However, this doesn't support use cases likes: 1. Running a test restore to another database or server without impacting the production database, or 2. In the event of a database loss, restoring a database to a newly created replacement server with a different hostname and/or credentials.<br />
 **Task outline**: Add command-line support to borgmatic's restore action to override the restored database name, hostname, port username, password, etc. and plumb those values through to the restore commands. Additionally, update the existing documentation and tests for these features.<br />
 **Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/326)<br />
-**Possible mentors**: [@witten](https://github.com/witten)
+**Possible mentors**: [@witten](https://github.com/witten), [@real-yfprojects](https://github.com/real-yfprojects) (backup mentor)
 
 ### Backup and restore SQLite databases
 **Difficulty**: Medium<br />
@@ -187,7 +187,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 **Description**: borgmatic supports creating database backups and restoring those backups for a handful of database types: PostgreSQL, MySQL/MariaDB, and MongoDB. But many users run applications against SQLite databases which, while lighter weight and lacking a daemon process, still are subject to many of the same consistency concerns that a more full-fledged database system has.<br />
 **Task outline**: Implement a borgmatic SQLite database hook (modeled after one of the existing database hooks) so that users can dump and restore consistent SQLite database snapshots with borgmatic. Additionally, update the existing documentation and tests accordingly.<br />
 **Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/295).<br />
-**Possible mentors**: [@witten](https://github.com/witten)
+**Possible mentors**: [@witten](https://github.com/witten), [@real-yfprojects](https://github.com/real-yfprojects) (backup mentor)
 
 ### Bootstrap a borgmatic restore from nothing
 **Difficulty**: Medium<br />
@@ -196,7 +196,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 **Description**: borgmatic is great for restoring the occasional accidentally deleted file or database, but it's not as streamlined for the use case of spinning up an entire replacement system from nothing in the case of catastrophic server loss. That's because in order to function, borgmatic needs a configuration file with a list of Borg repositories to restore from, databases to restore, credentials, etc. <br />
 **Task outline**: Design and implement a better, more streamlined workflow for bootstrapping the restore of backed up files and databases to a totally blank system. This could include approaches like: 1. Automatically storing borgmatic configuration in a canonical location in any backup archive such that it can be restored or used upon restore, 2. Automatically storing borgmatic database configuration along with each backed up database dump so as to facilitate restore, and/or 3. Implementing a new borgmatic action like `borgmatic bootstrap` to provide the user with an entry point to some of these features. Additionally, update the documentation and tests accordingly.<br />
 **Additional details**: See a [related ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/345)<br />
-**Possible mentors**: [@witten](https://github.com/witten)
+**Possible mentors**: [@witten](https://github.com/witten), [@real-yfprojects](https://github.com/real-yfprojects) (backup mentor)
 
 ### Perform ZFS filesystem snapshots
 **Difficulty**: Hard<br />
@@ -205,7 +205,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 **Description**: borgmatic creates backup archives by reading a collection of files on a filesystem. However, this can result in inconsistent backups if the files change as borgmatic/Borg are reading them, which may pose problems for some users / use cases. A common solution today is to take advantage of the snapshotting capabilities of various filesystems like ZFS to produce a consistent view of the filesystem from a particular point in time, but those snapshots are not natively integrated with borgmatic.<br />
 **Task outline**: Implement native ZFS support in borgmatic such that a snapshot is created before backups occur and then the snapshot is removed / cleaned up afterwards. This should ideally be integrated with borgmatic via a new general-purpose filesystem snapshotting hook internal API (analogous to the existing database hook internal API already in place) so that subsequent projects can support other filesystems. Additionally, update the documentation and tests accordingly.<br />
 **Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/261)<br />
-**Possible mentors**: [@witten](https://github.com/witten)
+**Possible mentors**: [@witten](https://github.com/witten), [@real-yfprojects](https://github.com/real-yfprojects) (backup mentor)
 
 Also see [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0).
 
@@ -220,7 +220,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: A recentish request to have a minimal no-frills base image and then an extended docker image with more tools included. I think we would also include the ability to provide a variable containing a string of additional packages users would like installed. This would then be processed during entry.sh and install any additional tools users wish.<br />
 **Task outline**: Develop new multi-stage Docker file and add build workflow based on Github Actions<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/6303)<br />
-**Possible mentor**: [@grantbevis](https://github.com/grantbevis)
+**Possible mentor**: [@grantbevis](https://github.com/grantbevis), [@m3nu](https://github.com/m3nu) (backup mentor)
 
 ### Remove antiquated msmtp and ntfy images
 **Difficulty**: Easy<br />
@@ -229,7 +229,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: This has been a point of confusion for users for many years and recently we started including apprise which fulfills the duty of both msmtp and ntfy in a simpler package<br />
 **Task outline**: Remove those applications, update documentation and prepare a release to notify users about it.<br />
 **Additional details**: - <br />
-**Possible mentor**: [@grantbevis](https://github.com/grantbevis)
+**Possible mentor**: [@grantbevis](https://github.com/grantbevis), [@m3nu](https://github.com/m3nu) (backup mentor)
 
 ### Add CI for the docker images
 **Difficulty**: Medium<br />
@@ -238,7 +238,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: Add linting (hadolint) and test builds as we currently only utilise CD to deploy the image to GitHub/Docker Hub registries: Might be worth investigating if we could run the borgmatic unit/integration tests using the docker-borgmatic image as I don't think it does currently @witten ?<br />
 **Task outline**: Research Docker linting and testing best-practices and see how similar projects are dealing with it. Then add the same to our release process, likely using Github Actions, but staying platform agnostic where possible.<br />
 **Additional details**: - <br />
-**Possible mentor**: [@grantbevis](https://github.com/grantbevis)
+**Possible mentor**: [@grantbevis](https://github.com/grantbevis), [@m3nu](https://github.com/m3nu) (backup mentor)
 
 ### Add Systemd timer in addition to Cron timer
 **Difficulty**: Easy<br />
@@ -247,7 +247,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: Our role currently installs a cron file to run regular backup tasks. As more distributions move to use Systemd, it makes sense to move more flexible Systemd timers for scheduling backups and checking tasks.<br />
 **Task outline**: Write a Systemd timer- and service file. Test it on a live system. Then add Ansible tasks to install it and ensure it passes tests.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/31)<br />
-**Possible mentor**: [@m3nu](https://github.com/m3nu)
+**Possible mentors**: [@m3nu](https://github.com/m3nu), [@grantbevis](https://github.com/grantbevis) (backup mentor)
 
 ### Add support for reduced NICE priority
 **Difficulty**: Medium<br />
@@ -256,7 +256,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: This is a bit related to the "Add Systemd timer" task. As you may know, it's possible to set a NICE level for Linux processes to reduce their priority. In addition Systemd supports setting CPU and IO limits. This small to medium task would add support for running backups with a reduced priority to the Ansible role. The benefit would be that backups can run in the background without interfering with normal server operation.<br />
 **Task outline**: Research and test options to set NICE priority with Cron and Systemd. Then adjust Ansible playbooks and templates and add documentation for it.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/52)<br />
-**Possible mentor**: [@m3nu](https://github.com/m3nu)
+**Possible mentors**: [@m3nu](https://github.com/m3nu), [@grantbevis](https://github.com/grantbevis) (backup mentor)
 
 ### Add more validations to Molecule tests
 **Difficulty**: Medium<br />
@@ -265,4 +265,4 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: We already use Molecule to test this role, but only do a few basic validations. This task would add more validations and maybe run a local backup to make sure the role works well.<br />
 **Task outline**: Research how verification is done at similar projects. Then make a list of things we like to test. Then see which ones we *can* test in the context of a Docker test.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/33) for more.<br />
-**Possible mentor**: [@m3nu](https://github.com/m3nu)
+**Possible mentors**: [@m3nu](https://github.com/m3nu), [@grantbevis](https://github.com/grantbevis) (backup mentor)
