@@ -62,18 +62,58 @@ These are tasks you can work on. Feel free to suggest others or find an open iss
 - TBC: Improve GUI (profile sidebar, file search in diff view, summary footer in source view, ... i have an extended list on my machine)
 
 ## Borg
-Mentors: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
 
-- Expand [Borg import tool](https://github.com/borgbackup/borg-import/): This is a large task, but doesn't require in-depth Borg knowledge. It would involve adding support for additional hardlink-based backup tools. So those users can migrate their existing backups into Borg. See [this issue](https://github.com/borgbackup/borg/issues/4426).
-- Add `--format` option to `borg diff` command: The similar `borg list` command already has a format option. This small task would add the same to `borg diff`. See [this issue](https://github.com/borgbackup/borg/issues/4634).
-- Add return code to JSON output: Borg has an option to format its output as JSON. This is used by supporting tools, like Vorta. This small task would add the return code to the JSON output for all commands. See [this issue](https://github.com/borgbackup/borg/issues/7318)
-- Update shell completions for Borg v2: For the next release of Borg, a few commands have changed subtly. This small task would update shell completions for popular shells, like Zsh. You should be familiar with shells or willing to learn about it. See [this issue](https://github.com/borgbackup/borg/issues/7011)
-- Comparison with other backup tools: This would help users decide on the backup tool to use. Naturally there is no single best option for all use cases. This large task includes less programming and more research and qualitative work. You may need to write some scripts for benchmarking. Some work on this was already done for [our docs](https://docs.borgbase.com/setup/) and a [recent benchmark](https://github.com/borgbase/benchmarks). More on [this issue](https://github.com/borgbackup/borg/issues/1364).
-- Update intro video (docs): Borg's [website](https://borgbackup.readthedocs.io/en/stable/) shows a quick intro video that demonstrates how Borg works at a high level. There was already some work to automate the creation of this video, but still needs an update to cover the upcoming v2 release. See [this issue](https://github.com/borgbackup/borg/issues/6303)
-- Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
+### Expand [Borg import tool](https://github.com/borgbackup/borg-import/)
+**Difficulty**: Medium<br />
+**Length**: 350 hours<br />
+**Description**: This is a large task, but doesn't require in-depth Borg knowledge. It would involve adding support for additional hardlink-based backup tools. So those users can migrate their existing backups into Borg.<br />
+**Task outline**: Together with Borg maintainers you will decide on which backup tools to support for importing. Then research their format and add the import code and test cases. (TODO: Expand + confirm)<br />
+**Additional details**: TODO<br />
+**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+
+### Comparison with other backup tools
+**Difficulty**: Easy<br />
+**Length**: 175 hours<br />
+**Description**: This would help users decide on the backup tool to use. Naturally there is no single best option for all use cases. This large task includes less programming and more research and qualitative work. You may need to write some scripts for benchmarking.<br />
+**Task outline**: First step would be to determine the features to use for comparing. Then do qualitative research to find them for each backup tool. Finally set up a benchmarking process for quantitative comparison.<br />
+**Additional details**: Some work on this was already done for [our docs](https://docs.borgbase.com/setup/) and a [recent benchmark](https://github.com/borgbase/benchmarks).<br />
+**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+
+### Add `--format` option to `borg diff` command
+**Difficulty**: Easy<br />
+**Length**: 25 hours<br />
+**Description**: The similar `borg list` command already has a format option. This small task would add the same to `borg diff`.<br />
+**Task outline**: This is a great starter task to find your way around the Borg codebase and make small edits.<br />
+**Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/4634)<br />
+**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+
+### Add return code to JSON output
+**Difficulty**: Easy<br />
+**Length**: 25 hours<br />
+**Description**: Borg has an option to format its output as JSON. This is used by supporting tools, like Vorta. This small task would add the return code to the JSON output for all commands.<br />
+**Task outline**: This is a great starter task to find your way around the Borg codebase and make small edits.<br />
+**Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/7318)<br />
+**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+
+### Update shell completions for Borg v2
+**Difficulty**: Easy<br />
+**Length**: 25 hours<br />
+**Description**: For the next release of Borg, a few commands have changed subtly. This small task would update shell completions for popular shells, like Zsh.<br />
+**Task outline**: Review existing completions and adjust and test them for Borg v2<br />
+**Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/7011)<br />
+**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+
+### Update intro video
+**Difficulty**: Easy<br />
+**Length**: 25 hours<br />
+**Description**: Borg's [website](https://borgbackup.readthedocs.io/en/stable/) shows a quick intro video that demonstrates how Borg works at a high level. There was already some work to automate the creation of this video, but still needs an update to cover the upcoming v2 release.<br />
+**Task outline**: Review the existing script to create videos and adjust them for Borg v2<br />
+**Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/6303)<br />
+**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+
+Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
 ### Borgmatic
-Mentor:
 
 ### Restore a database backup to a different database or server
 **Difficulty**: Easy<br />
