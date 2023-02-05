@@ -11,9 +11,45 @@ In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-b
 **Technologies used**: All projects use Python as main language. Vorta also relies on Qt for the GUI parts. The devops tasks use Ansible and Docker.
 
 
+# Getting Started
+
+Hit us up [here](https://github.com/borgbase/vorta/issues/1583) or on [IRC chat](https://matrix.to/#/#vorta:matrix.org) and tell us that you are interested in one of our projects. This doesn't represent any commitment to apply as a contributor. You can choose to apply for a different project at any time.
+
+We encourage you to select an easy issue which are tagged/labelled with `good first issue` and try solving it.
+This allows you to get to know the project and its source code. This helps you determining whether it suits you and whether you want to apply as a contributor. Solving an issue and opening a PR for it, will also be required for applying.
+
+Before coding, you should install and try out the program you are interested in from a user perspective.
+
+To start coding, see the existing contributor guides for each project and setup your development environment:
+- [Vorta](https://vorta.borgbase.com/contributing/)
+- [Borg Backup](https://borgbackup.readthedocs.io/en/stable/development.html)
+- [Borgmatic](https://torsion.org/borgmatic/#support-and-contributing)
+
+Before working on an issue, please comment and make sure it's assigned to you, so no duplicate work is done. Also outline *how* you plan on solving the issue, so you are on the right track from the start.
+We can give you some hints on how to go about, but we also want to see how you manage on your own.
+Open a pull request (PR) fixing the issue.
+We will then review it as usual. Don't feel discouraged if the reviewer requests changes to your PR.
+This doesn't question your skills. We just want the code to meet our (formal) standards.
+
+Feel free to ask questions.
+On your journey you might encounter unclear, insufficient or missing documentation.
+Don't hesitate to point out the problems, so we can help you out as well as improve the documentation of our projects.
+
+When you are sure that you want to apply as a contributor to one of our projects,
+it is time to discuss the project ideas that you are interested in with your prospected mentors.
+Make sure to communicate your current knowledge and expertise so that your prospected mentors can guide you adequately.
+After this step you should have a clear understanding of task you will apply for including
+expected results, tasks and steps towards that goal, time efford.
+
+Your prospected mentors will then help you with writing your application. It is very important to check in with them on your application before submitting. Else your likelyhood of being accepted shrinks drastically.
+
+During all steps communication is key. Talk to the mentors as well as other community members, take their feedback and advise into account.
+
+
+
 # Project Ideas
 
-These are tasks you can work on. You can combine any number of tasks, so they add up to a full- or part time project. You can also suggest your own tasks to supplement the ones below. Especially if they are related. Keep in mind that this is not about picking the easiest tasks, but learning something that will be useful later.
+These are tasks you can work on. You can combine any number of tasks, so they add up to a full- or part time project. You can also suggest your own tasks to supplement the ones below. Especially if they are related. Keep in mind that this is not about picking the easiest tasks, but learning something that will be useful later. It's best to pick tasks from a single project, so you can work with the same mentor the whole time.
 
 
 ## Vorta
@@ -21,6 +57,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Implement exclude GUI
 **Difficulty**: Medium-hard<br />
 **Length**: 175 hours<br />
+**Skills required**: Python, Qt, Unix desktop<br />
 **Description**: Currently users exclude files by adding text rules, like `/tmp/cache/*.tmp`. Is is often confusing and we'd like to add a GUI, as well as pre-defined rules for it. E.g. one could choose to exclude common macOS cache files.<br />
 **Task outline**: Create a list of sensible default files to exclude. Possible grouped, so users can choose to enable parts of them. Decide on way to store exclusions, do mockup of GUI (partly done), implement as Qt UI file, implement parsing exclusion rules to Borg input.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/vorta/issues/907) for discussions about the GUI part and [here](https://github.com/borgbase/vorta/issues/907#issuecomment-1282309557) for suggested exclusion rules.<br />
@@ -29,6 +66,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Error handling and report dialog/wizard
 **Difficulty**: Medium<br />
 **Length**: 90 hours<br />
+**Skills required**: Python, Qt, Unix<br />
 **Description**: Sometimes error messages show the whole traceback in the GUI. This task would add a dialog for it and an option to report it on Github.<br />
 **Task outline**: There is already some code to catch errors and display a simple dialog. This task would ensure we also catch long Borg errors (maybe via return code) and extend the error dialog by hiding the detailed error description.<br />
 **Additional details**: TODO<br />
@@ -37,6 +75,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Remove Paramiko dependency
 **Difficulty**: Easy<br />
 **Length**: 25 hours<br />
+**Skills required**: Python, Unix, OpenSSH<br />
 **Description**: It's easy to add a dependency but hard to remove it. We found that it's not really essential for our application to parse each SSH key a user has. So this task would remove Paramiko and just do a rudimentary check to see if a file is a private SSH key.<br />
 **Task outline**: You will first research and confirm the format of OpenSSH keys. Then build a function to identify one, given a file path. Then use this function in place of Paramiko. Also includes test cases for all steps.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/vorta/issues/1559)<br />
@@ -45,6 +84,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Improve Test Coverage
 **Difficulty**: Medium<br />
 **Length**: 90 hours<br />
+**Skills required**: Python, Pytest<br />
 **Description**: It's fun to add new features, but the actual work is maintaining them over time, as the code around it changes. This task would aim to increase the coverage output by the `coverage` tool from ~65% to ~80% by cleaning up existing tests, using parameterization and adding more unit tests (as opposted to higher-level integration tests we use now.<br />
 **Task outline**: You will look at each Vorta package and module to find corresponding existing tests. Then use consistent file naming for existing tests and add missing tests (especially unit tests).<br />
 **Additional details**: TODO<br />
@@ -53,6 +93,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Test on live Borg binary
 **Difficulty**: Medium<br />
 **Length**: 175 hours<br />
+**Skills required**: Python, Unix, Shell<br />
 **Description**: Currently we test on static mock files of Borg JSON output. That means our tests don't actually run Borg, but take some existing output. This is not optimal because we already support 3 major Borg versions and can only add mock files for one. This task would improve testing to run on multiple actual Borg versions/binaries. <br />
 **Task outline**: You will build a testing utility that can run a Vorta tests on multiple versions of Borg. Maybe using Tox or some kind of script. (TODO: Expand)<br />
 **Additional details**: TODO<br />
@@ -68,6 +109,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Expand [Borg import tool](https://github.com/borgbackup/borg-import/)
 **Difficulty**: Medium<br />
 **Length**: 350 hours<br />
+**Skills required**: Python, Unix<br />
 **Description**: This is a large task, but doesn't require in-depth Borg knowledge. It would involve adding support for additional hardlink-based backup tools. So those users can migrate their existing backups into Borg.<br />
 **Task outline**: Together with Borg maintainers you will decide on which backup tools to support for importing. Then research their format and add the import code and test cases. (TODO: Expand + confirm)<br />
 **Additional details**: TODO<br />
@@ -76,6 +118,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Comparison with other backup tools
 **Difficulty**: Easy<br />
 **Length**: 175 hours<br />
+**Skills required**: Unix, Shell, Google research<br />
 **Description**: This would help users decide on the backup tool to use. Naturally there is no single best option for all use cases. This large task includes less programming and more research and qualitative work. You may need to write some scripts for benchmarking.<br />
 **Task outline**: First step would be to determine the features to use for comparing. Then do qualitative research to find them for each backup tool. Finally set up a benchmarking process for quantitative comparison.<br />
 **Additional details**: Some work on this was already done for [our docs](https://docs.borgbase.com/setup/) and a [recent benchmark](https://github.com/borgbase/benchmarks).<br />
@@ -84,6 +127,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Add `--format` option to `borg diff` command
 **Difficulty**: Easy<br />
 **Length**: 25 hours<br />
+**Skills required**: Python, Unix<br />
 **Description**: The similar `borg list` command already has a format option. This small task would add the same to `borg diff`.<br />
 **Task outline**: This is a great starter task to find your way around the Borg codebase and make small edits.<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/4634)<br />
@@ -92,6 +136,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Add return code to JSON output
 **Difficulty**: Easy<br />
 **Length**: 25 hours<br />
+**Skills required**: Python, Unix<br />
 **Description**: Borg has an option to format its output as JSON. This is used by supporting tools, like Vorta. This small task would add the return code to the JSON output for all commands.<br />
 **Task outline**: This is a great starter task to find your way around the Borg codebase and make small edits.<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/7318)<br />
@@ -100,6 +145,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Update shell completions for Borg v2
 **Difficulty**: Easy<br />
 **Length**: 25 hours<br />
+**Skills required**: Python, Shell<br />
 **Description**: For the next release of Borg, a few commands have changed subtly. This small task would update shell completions for popular shells, like Zsh.<br />
 **Task outline**: Review existing completions and adjust and test them for Borg v2<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/7011)<br />
@@ -108,6 +154,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 ### Update intro video
 **Difficulty**: Easy<br />
 **Length**: 25 hours<br />
+**Skills required**: Shell, reStructuredText<br />
 **Description**: Borg's [website](https://borgbackup.readthedocs.io/en/stable/) shows a quick intro video that demonstrates how Borg works at a high level. There was already some work to automate the creation of this video, but still needs an update to cover the upcoming v2 release.<br />
 **Task outline**: Review the existing script to create videos and adjust them for Borg v2<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/6303)<br />
@@ -115,7 +162,8 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 
 Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
-### Borgmatic
+
+## Borgmatic
 
 ### Restore a database backup to a different database or server
 **Difficulty**: Easy<br />
@@ -158,7 +206,6 @@ Also see [good first issues](https://projects.torsion.org/borgmatic-collective/b
 
 ## DevOps and Packaging
 For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) and [Ansible role](https://github.com/borgbase/ansible-role-borgbackup)
-
 
 ### Create a minimal/extended docker image setup
 **Difficulty**: Medium<br />
@@ -213,49 +260,3 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Task outline**: Research how verification is done at similar projects. Then make a list of things we like to test. Then see which ones we *can* test in the context of a Docker test.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/33) for more.<br />
 **Possible mentor**: [@m3nu](https://github.com/m3nu)
-
-
-# Getting Started
-
-Hit us up [here](https://github.com/borgbase/vorta/issues/1575) or on [IRC chat](https://matrix.to/#/#vorta:matrix.org) and tell us that you are interested in one of our projects.
-This doesn't represents any commitment to apply as a contributor.
-You can choose to apply for a different project at any time.
-
-We encourage you to select an easy issue which are tagged/labelled with `good first issue` and try solving it.
-This allows you to get to know the project and its source code. This helps you determining whether
-it suits you and whether you want to apply as a contributor.
-Solving an issue and opening a PR for it, will also be required for applying.
-
-Before coding, you should install and try out the program you are interested in from a user perspective.
-
-To start coding, see the existing contributor guides for each project and setup your development environment:
-- [Vorta](https://vorta.borgbase.com/contributing/)
-- [Borg Backup](https://borgbackup.readthedocs.io/en/stable/development.html)
-- [Borgmatic](https://torsion.org/borgmatic/#support-and-contributing)
-
-Before working on an issue, please comment and make sure it's assigned to you, so no duplicate work is done. Also outline *how* you plan on solving the issue, so you are on the right track from the start.
-We can give you some hints on how to go about, but we also want to see how you manage on your own.
-Open a pull request (PR) fixing the issue.
-We will then review it as usual. Don't feel discouraged if the reviewer requests changes to your PR.
-This doesn't question your skills. We just want the code to meet our (formal) standards.
-
-Feel free to ask questions.
-On your journey you might encounter unclear, insufficient or missing documentation.
-Don't hesitate to point out the problems, so we can help you out as well as improve the documentation of our projects.
-
-When you are sure that you want to apply as a contributor to one of our projects,
-it is time to discuss the project ideas that you are interested in with your prospected mentors.
-Make sure to communicate your current knowledge and expertise so that your prospected mentors can guide you adequately.
-After this step you should have a clear understanding of task you will apply for including
-expected results, tasks and steps towards that goal, time efford.
-
-Your prospected mentors will then help you with writing your application. It is very important to check in with them on your application before submitting. Else your likelyhood of being accepted shrinks drastically.
-
-During all steps communication is key. Talk to the mentors as well as other community members, take their feedback and advise into account.
-
-## Contact
-
-If you are interested in working on one of our projects and tasks, respond [here](https://github.com/borgbase/vorta/issues/1575), or join the [IRC chat](https://matrix.to/#/#vorta:matrix.org). Most mentors are based near the GMT time zone.
-
-## Resources
-- More about GSoC: https://summerofcode.withgoogle.com/
