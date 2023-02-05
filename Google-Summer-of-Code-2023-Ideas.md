@@ -84,29 +84,37 @@ Mentor:
 **Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/326)<br />
 **Possible mentors**: [@witten](https://github.com/witten)
 
+### Backup and restore SQLite databases
+**Difficulty**: Medium<br />
+**Length**: 185 hours<br />
+**Skills required**: Python, Linux, relational database administration basics (especially SQLite)<br />
+**Description**: borgmatic supports creating database backups and restoring those backups for a handful of database types: PostgreSQL, MySQL/MariaDB, and MongoDB. But many users run applications against SQLite databases which, while lighter weight and lacking a daemon process, still are subject to many of the same consistency concerns that a more full-fledged database system has.<br />
+**Task outline**: Implement a borgmatic SQLite database hook (modeled after one of the existing database hooks) so that users can dump and restore consistent SQLite database snapshots with borgmatic. Additionally, update the existing documentation and tests accordingly.<br />
+**Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/295).<br />
+**Possible mentors**: [@witten](https://github.com/witten)
 
-* Backup and restore SQLite databases:
-  * Description / expected outcome: borgmatic supports creating database backups and restoring those backups for a handful of database types: PostgreSQL, MySQL/MariaDB, and MongoDB. But many users run applications against SQLite databases which, while lighter weight and lacking a daemon process, still are subject to many of the same consistency concerns that a more full-fledged database system has. Therefore, as part of this project, implement a borgmatic SQLite database hook (modeled after one of the existing database hooks) so that users can dump and restore consistent SQLite database snapshots with borgmatic. Additionally, update the existing documentation and tests accordingly.
-  * Skills required/preferred: Python, Linux, relational database administration basics (especially SQLite)
-  * Expected size of project: ~185 hours
-  * Rating: medium
-  * Additional information: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/295).
-* Bootstrap a borgmatic restore from nothing:
-  * Description / expected outcome: borgmatic is great for restoring the occasional accidentally deleted file or database, but it's not as streamlined for the use case of spinning up an entire replacement system from nothing in the case of catastrophic server loss. That's because in order to function, borgmatic needs a configuration file with a list of Borg repositories to restore from, databases to restore, credentials, etc. So as part of this ticket, design and implement a better, more streamlined workflow for bootstrapping the restore of backed up files and databases to a totally blank system. This could include approaches like: 1. Automatically storing borgmatic configuration in a canonical location in any backup archive such that it can be restored or used upon restore, 2. Automatically storing borgmatic database configuration along with each backed up database dump so as to facilitate restore, and/or 3. Implementing a new borgmatic action like `borgmatic bootstrap` to provide the user with an entry point to some of these features. Additionally, update the documentation and tests accordingly.
-  * Skills required/preferred: Python, Linux, relational database administration basics (PostgreSQL and/or MySQL/MariaDB)
-  * Expected size of project: ~200 hours
-  * Rating: medium
-  * Additional information: See a [related ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/345).
-* Perform ZFS filesystem snapshots:
-  * Description / expected outcome: borgmatic creates backup archives by reading a collection of files on a filesystem. However, this can result in inconsistent backups if the files change as borgmatic/Borg are reading them, which may pose problems for some users / use cases. A common solution today is to take advantage of the snapshotting capabilities of various filesystems like ZFS to produce a consistent view of the filesystem from a particular point in time, but those snapshots are not natively integrated with borgmatic. So, as part of this project, implement native ZFS support in borgmatic such that a snapshot is created before backups occur and then the snapshot is removed / cleaned up afterwards. This should ideally be integrated with borgmatic via a new general-purpose filesystem snapshotting hook internal API (analogous to the existing database hook internal API already in place) so that subsequent projects can support other filesystems. Additionally, update the documentation and tests accordingly.
-  * Skills required/preferred: Python, Linux, filesystems (especially ZFS)
-  * Expected size of project: ~225 hours
-  * Rating: hard
-  * Additional information: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/261).
+### Bootstrap a borgmatic restore from nothing
+**Difficulty**: Medium<br />
+**Length**: 200 hours<br />
+**Skills required**: Python, Linux, relational database administration basics (PostgreSQL and/or MySQL/MariaDB)<br />
+**Description**: borgmatic is great for restoring the occasional accidentally deleted file or database, but it's not as streamlined for the use case of spinning up an entire replacement system from nothing in the case of catastrophic server loss. That's because in order to function, borgmatic needs a configuration file with a list of Borg repositories to restore from, databases to restore, credentials, etc. <br />
+**Task outline**: Design and implement a better, more streamlined workflow for bootstrapping the restore of backed up files and databases to a totally blank system. This could include approaches like: 1. Automatically storing borgmatic configuration in a canonical location in any backup archive such that it can be restored or used upon restore, 2. Automatically storing borgmatic database configuration along with each backed up database dump so as to facilitate restore, and/or 3. Implementing a new borgmatic action like `borgmatic bootstrap` to provide the user with an entry point to some of these features. Additionally, update the documentation and tests accordingly.<br />
+**Additional details**: See a [related ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/345)<br />
+**Possible mentors**: [@witten](https://github.com/witten)
+
+### Perform ZFS filesystem snapshots
+**Difficulty**: Hard<br />
+**Length**: 225 hours<br />
+**Skills required**: Python, Linux, relational database administration basics (PostgreSQL and/or MySQL/MariaDB)<br />
+**Description**: borgmatic creates backup archives by reading a collection of files on a filesystem. However, this can result in inconsistent backups if the files change as borgmatic/Borg are reading them, which may pose problems for some users / use cases. A common solution today is to take advantage of the snapshotting capabilities of various filesystems like ZFS to produce a consistent view of the filesystem from a particular point in time, but those snapshots are not natively integrated with borgmatic.<br />
+**Task outline**: Implement native ZFS support in borgmatic such that a snapshot is created before backups occur and then the snapshot is removed / cleaned up afterwards. This should ideally be integrated with borgmatic via a new general-purpose filesystem snapshotting hook internal API (analogous to the existing database hook internal API already in place) so that subsequent projects can support other filesystems. Additionally, update the documentation and tests accordingly.<br />
+**Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/261)<br />
+**Possible mentors**: [@witten](https://github.com/witten)
 
 Also see [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0).
 
-### DevOps and Packaging
+
+## DevOps and Packaging
 For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) (mentor: [@grantbevis](https://github.com/grantbevis))
 - Remove antiquated msmtp and ntfy images and update documentation to reflect this: This has been a point of confusion for users for many years and recently we started including apprise which fulfills the duty of both msmtp and ntfy in a simpler package
 - Create a minimal/extended docker image setup: A recentish request to have a minimal no-frills base image and then an extended docker image with more tools included. I think we would also include the ability to provide a variable containing a string of additional packages users would like installed. This would then be processed during entry.sh and install any additional tools users wish.
@@ -118,7 +126,7 @@ For our [Ansible role](https://github.com/borgbase/ansible-role-borgbackup):
 - Add more validations to Molecule tests: This is a medium-sized task that needs some Ansible and Linux knowledge. We already use Molecule to test this role, but only do a few basic validations. This task would add more validations and maybe run a local backup to make sure the role works well. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/33) for more.
 - Add support for reduced priority: This is a bit related to the "Add Systemd timer" task. As you may know, it's possible to set a NICE level for Linux processes to reduce their priority. In addition Systemd supports setting CPU and IO limits. This small to medium task would add support for running backups with a reduced priority to the Ansible role. The benefit would be that backups can run in the background without interfering with normal server operation. See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/52) for more.
 
-## Getting Started
+# Getting Started
 
 Hit us up [here](https://github.com/borgbase/vorta/issues/1575) or on [IRC chat](https://matrix.to/#/#vorta:matrix.org) and tell us that you are interested in one of our projects.
 This doesn't represents any commitment to apply as a contributor.
