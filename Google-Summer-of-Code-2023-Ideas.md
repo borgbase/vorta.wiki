@@ -156,9 +156,32 @@ Also see [good first issues](https://projects.torsion.org/borgmatic-collective/b
 
 ## DevOps and Packaging
 For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) (mentor: [@grantbevis](https://github.com/grantbevis))
-- Remove antiquated msmtp and ntfy images and update documentation to reflect this: This has been a point of confusion for users for many years and recently we started including apprise which fulfills the duty of both msmtp and ntfy in a simpler package
-- Create a minimal/extended docker image setup: A recentish request to have a minimal no-frills base image and then an extended docker image with more tools included. I think we would also include the ability to provide a variable containing a string of additional packages users would like installed. This would then be processed during entry.sh and install any additional tools users wish.
-- Add CI for the docker images including linting (hadolint) and test builds as we currently only utilise CD to deploy the image to GitHub/Docker Hub registries: Might be worth investigating if we could run the borgmatic unit/integration tests using the docker-borgmatic image as I don't think it does currently @witten ?
+
+
+### Create a minimal/extended docker image setup
+**Difficulty**: Medium<br />
+**Length**: 175 hours<br />
+**Description**: A recentish request to have a minimal no-frills base image and then an extended docker image with more tools included. I think we would also include the ability to provide a variable containing a string of additional packages users would like installed. This would then be processed during entry.sh and install any additional tools users wish.<br />
+**Task outline**: Develop new multi-stage Docker file and add build workflow based on Github Actions<br />
+**Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/6303)<br />
+**Possible mentor**: [@grantbevis](https://github.com/grantbevis)
+
+### Remove antiquated msmtp and ntfy images
+**Difficulty**: Easy<br />
+**Length**: 25 hours<br />
+**Description**: This has been a point of confusion for users for many years and recently we started including apprise which fulfills the duty of both msmtp and ntfy in a simpler package<br />
+**Task outline**: Remove those applications, update documentation and prepare a release to notify users about it.<br />
+**Additional details**: - <br />
+**Possible mentor**: [@grantbevis](https://github.com/grantbevis)
+
+### Add CI for the docker images
+**Difficulty**: Medium<br />
+**Length**: 90 hours<br />
+**Description**: Add linting (hadolint) and test builds as we currently only utilise CD to deploy the image to GitHub/Docker Hub registries: Might be worth investigating if we could run the borgmatic unit/integration tests using the docker-borgmatic image as I don't think it does currently @witten ?<br />
+**Task outline**: Research Docker linting and testing best-practices and see how similar projects are dealing with it. Then add the same to our release process, likely using Github Actions, but staying platform agnostic where possible.<br />
+**Additional details**: - <br />
+**Possible mentor**: [@grantbevis](https://github.com/grantbevis)
+
 
 
 For our [Ansible role](https://github.com/borgbase/ansible-role-borgbackup):
