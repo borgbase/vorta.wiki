@@ -1,4 +1,4 @@
-# About us
+# Introduction
 
 This idea page is for multiple Borg-related projects listed below. In short what each project does:
 
@@ -11,9 +11,15 @@ In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-b
 **Technologies used**: All projects use Python as main language. Vorta also relies on Qt for the GUI parts. The devops tasks use Ansible and Docker.
 
 
-# Getting Started
+# Join the Borg Collective for Google Summer of Code 2023
 
-Hit us up [here](https://github.com/borgbase/vorta/issues/1583) or on [IRC chat](https://matrix.to/#/#vorta:matrix.org) and tell us that you are interested in one of our projects. This doesn't represent any commitment to apply as a contributor. You can choose to apply for a different project at any time.
+GSoC is a program that allows students and open source beginners to learn contributing to an open-source project while receiving a stipend from Google, and mentorship from open-source software developers. For details about this year's GSoC, please refer to [this page](https://developers.google.com/open-source/gsoc/).
+
+The Borg Collective is part of the Python Software Foundation. Please read about our [expectations](https://wiki.python.org/moin/SummerOfCode/Expectations).
+
+## Getting Started
+
+Get in touch on [Github](https://github.com/borgbase/vorta/issues/1583) or [IRC](https://matrix.to/#/#vorta:matrix.org) and tell us that you are interested in one of our projects. This doesn't represent any commitment to apply as a contributor. You can choose to apply for a different project at any time.
 
 We encourage you to select an easy issue which are tagged/labelled with `good first issue` and try solving it.
 This allows you to get to know the project and its source code. This helps you determining whether it suits you and whether you want to apply as a contributor. Solving an issue and opening a PR for it, will also be required for applying.
