@@ -125,9 +125,27 @@ Implement support for root backups.<br />
 **Additional details**: See issues [#801](https://github.com/borgbase/vorta/discussions/801) and [#1482](https://github.com/borgbase/vorta/issues/1482)<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
+### Implement profile sidebar
+**Difficulty**: Medium<br />
+**Length**: 90-175 hours<br /> TODO
+**Skills required**: Python, Qt<br />
+**Description**:
+Vorta allows configuring profiles. A profile defines a number of sources, a backup destination, a schedule and some more settings. Currently there is a ComboBox for selecting a profile at the top of the window alongside buttons for adding or removing profiles. All profiles are active at the same time. However you can only edit the profile selected. This happens in the tabs below. The `Misc` tab is an exception. It contains the global settings that aren't associated to a profile.<br />
+In this task you will implement a sidebar next to the tab widget that replaces the current way of selecting a profile to edit. The sidebar should be comprised of a list with the configured profiles that can be selected and a visually distinct *Misc* item that gives access to the global settings. The old *Misc* tab will be removed in favour of this new user interface. The new *Misc* item now provides space for an about view and a way to manage profiles configured in Vorta.
+**Task outline**:
+Implement the profile list that will be part of the sidebar.
+Add buttons for editing the profile list.
+Remove the old profile management GUI elements.
+Implement *Misc* item and the corresponding view.
+Move global settings to the new *Misc* view.
+Create an *About* tab and add it to the new *Misc* view.
+Implement a repository management tab and add it to the new *Misc* view.<br />
+**Additional details**: See issues [#801](https://github.com/borgbase/vorta/discussions/801) and [#1482](https://github.com/borgbase/vorta/issues/1482)<br />
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+
 ### Other tasks (to expand)
-- TBC: Improve modularization
-- TBC: Improve GUI (profile sidebar, file search in diff view, summary footer in source view, ... i have an extended list on my machine)
+- TBC: Improve modularization (hard)
+- TBC: Improve GUI (file search in diff view, summary footer in source view, ... )
 
 ## Borg
 
