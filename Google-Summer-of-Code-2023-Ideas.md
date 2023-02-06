@@ -53,7 +53,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 **Description**: Currently users exclude files by adding text rules, like `/tmp/cache/*.tmp`. It is often confusing and we'd like to add a GUI, as well as pre-defined rules for it. E.g. one could choose to exclude common macOS cache files.<br />
 **Task outline**: Create a list of sensible default files to exclude. Possibly grouped, so users can choose to enable parts of them. Decide on way to store exclusions, do mockup of GUI (partly done), implement as Qt UI file, implement parsing exclusion rules to Borg input.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/vorta/issues/907) for discussions about the GUI part and [here](https://github.com/borgbase/vorta/issues/907#issuecomment-1282309557) for suggested exclusion rules.<br />
-**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Error handling and report dialog/wizard
 **Difficulty**: Medium<br />
@@ -70,7 +70,7 @@ Implement the GUI as a Qt UI file.
 Do the coding needed to make the GUI functional.
 Adjust the existing vorta code to use/work with the new dialog.<br />
 **Additional details**: TODO<br />
-**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Remove Paramiko dependency
 **Difficulty**: Easy<br />
@@ -79,7 +79,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 **Description**: It's easy to add a dependency but hard to remove it. We found that it's not really essential for our application to parse each SSH key a user has. So this task would remove Paramiko and just do a rudimentary check to see if a file is a private SSH key.<br />
 **Task outline**: You will first research and confirm the format of OpenSSH keys. Then build a function to identify one, given a file path. Then use this function in place of Paramiko. Also includes test cases for all steps.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/vorta/issues/1559)<br />
-**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Improve Test Coverage
 **Difficulty**: Medium<br />
@@ -88,7 +88,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 **Description**: It's fun to add new features, but the actual work is maintaining them over time, as the code around it changes. This task would aim to increase the coverage output by the `coverage` tool from ~65% to ~80% by cleaning up existing tests, using parameterization and adding more unit tests (as opposed to higher-level integration tests we use now).<br />
 **Task outline**: You will look at each Vorta package and module to find corresponding existing tests. Then use consistent file naming for existing tests and add missing tests (especially unit tests).<br />
 **Additional details**: TODO<br />
-**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Test on live Borg binary
 **Difficulty**: Medium<br />
@@ -97,7 +97,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 **Description**: Currently we test on static mock files of Borg JSON output. That means our tests don't actually run Borg, but take some existing output. This is not optimal because we already support 3 major Borg versions and can only add mock files for one. This task would improve testing to run on multiple actual Borg versions/binaries. <br />
 **Task outline**: You will build a testing utility that can run a Vorta tests on multiple versions of Borg. Maybe using Tox or some kind of script. (TODO: Expand)<br />
 **Additional details**: TODO<br />
-**Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Other tasks (to expand)
 - Run backups as root: Vorta was first built for user backups. Some users also want to run it as root and backup the whole system. There are minor blocking issues to achieve this. This task would resolve those and write documentation for it. This is a large task that needs additional Linux knowledge.
@@ -113,7 +113,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 **Description**: This is a large task, but doesn't require in-depth Borg knowledge. It would involve adding support for additional hardlink-based backup tools. So those users can migrate their existing backups into Borg.<br />
 **Task outline**: Together with Borg maintainers you will decide on which backup tools to support for importing. Then research their format and add the import code and test cases. (TODO: Expand + confirm)<br />
 **Additional details**: TODO<br />
-**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+**Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
 
 ### Comparison with other backup tools
 **Difficulty**: Easy<br />
@@ -122,7 +122,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 **Description**: This would help users decide on the backup tool to use. Naturally there is no single best option for all use cases. This large task includes less programming and more research and qualitative work. You may need to write some scripts for benchmarking.<br />
 **Task outline**: First step would be to determine the features to use for comparing. Then do qualitative research to find them for each backup tool. Finally set up a benchmarking process for quantitative comparison.<br />
 **Additional details**: Some work on this was already done for [our docs](https://docs.borgbase.com/setup/) and a [recent benchmark](https://github.com/borgbase/benchmarks).<br />
-**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+**Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
 
 ### Add `--format` option to `borg diff` command
 **Difficulty**: Easy<br />
@@ -131,7 +131,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 **Description**: The similar `borg list` command already has a format option. This small task would add the same to `borg diff`.<br />
 **Task outline**: This is a great starter task to find your way around the Borg codebase and make small edits.<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/4634)<br />
-**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+**Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
 
 ### Add return code to JSON output
 **Difficulty**: Easy<br />
@@ -140,7 +140,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 **Description**: Borg has an option to format its output as JSON. This is used by supporting tools, like Vorta. This small task would add the return code to the JSON output for all commands.<br />
 **Task outline**: This is a great starter task to find your way around the Borg codebase and make small edits.<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/7318)<br />
-**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+**Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
 
 ### Update shell completions for Borg v2
 **Difficulty**: Easy<br />
@@ -149,7 +149,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 **Description**: For the next release of Borg, a few commands have changed subtly. This small task would update shell completions for popular shells, like Zsh.<br />
 **Task outline**: Review existing completions and adjust and test them for Borg v2<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/7011)<br />
-**Possible mentors**: [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+**Possible mentors**: [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian], backup mentor: [@ThomasWaldmann][TW]
 
 ### Update intro video
 **Difficulty**: Easy<br />
@@ -158,7 +158,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 **Description**: Borg's [website](https://borgbackup.readthedocs.io/en/stable/) shows a quick intro video that demonstrates how Borg works at a high level. There was already some work to automate the creation of this video, but still needs an update to cover the upcoming v2 release.<br />
 **Task outline**: Review the existing script to create videos and adjust them for Borg v2<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/6303)<br />
-**Possible mentors**: [@m3nu](https://github.com/m3nu), backup mentor: [@ThomasWaldmann](https://github.com/ThomasWaldmann)
+**Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
 
 Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
@@ -172,7 +172,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 **Description**: Today, borgmatic supports creating database backups and restoring those backups to the same database. However, this doesn't support use cases likes: 1. Running a test restore to another database or server without impacting the production database, or 2. In the event of a database loss, restoring a database to a newly created replacement server with a different hostname and/or credentials.<br />
 **Task outline**: Add command-line support to borgmatic's restore action to override the restored database name, hostname, port username, password, etc. and plumb those values through to the restore commands. Additionally, manually test on all database types borgmatic supports, update the existing documentation, and add/update tests for these features.<br />
 **Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/326)<br />
-**Possible mentors**: [@witten](https://github.com/witten), [@real-yfprojects](https://github.com/real-yfprojects) (backup mentor)
+**Possible mentors**: [@witten][witten], [@real-yfprojects][real-yfprojects] (backup mentor)
 
 ### Backup and restore SQLite databases
 **Difficulty**: Medium<br />
@@ -181,7 +181,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 **Description**: borgmatic supports creating database backups and restoring those backups for a handful of database types: PostgreSQL, MySQL/MariaDB, and MongoDB. But many users run applications against SQLite databases which, while lighter weight and lacking a daemon process, still are subject to many of the same consistency concerns that a more full-fledged database system has.<br />
 **Task outline**: Implement a borgmatic SQLite database hook (modeled after one of the existing database hooks) so that users can dump and restore consistent SQLite database snapshots with borgmatic. Additionally, update the existing documentation and tests accordingly.<br />
 **Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/295).<br />
-**Possible mentors**: [@witten](https://github.com/witten), [@real-yfprojects](https://github.com/real-yfprojects) (backup mentor)
+**Possible mentors**: [@witten][witten], [@real-yfprojects][real-yfprojects] (backup mentor)
 
 ### Bootstrap a borgmatic restore from nothing
 **Difficulty**: Medium<br />
@@ -190,7 +190,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 **Description**: borgmatic is great for restoring the occasional accidentally deleted file or database, but it's not as streamlined for the use case of spinning up an entire replacement system from nothing in the case of catastrophic server loss. That's because in order to function, borgmatic needs a configuration file with a list of Borg repositories to restore from, databases to restore, credentials, etc. <br />
 **Task outline**: Design and implement a better, more streamlined workflow for bootstrapping the restore of backed up files and databases to a totally blank system. This could include approaches like: 1. Automatically storing borgmatic configuration in a canonical location in any backup archive such that it can be restored or used upon restore, 2. Automatically storing borgmatic database configuration along with each backed up database dump so as to facilitate restore, and/or 3. Implementing a new borgmatic action like `borgmatic bootstrap` to provide the user with an entry point to some of these features. Additionally, update the documentation and tests accordingly.<br />
 **Additional details**: See a [related ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/345)<br />
-**Possible mentors**: [@witten](https://github.com/witten), [@real-yfprojects](https://github.com/real-yfprojects) (backup mentor)
+**Possible mentors**: [@witten][witten], [@real-yfprojects][real-yfprojects] (backup mentor)
 
 ### Perform ZFS filesystem snapshots
 **Difficulty**: Hard<br />
@@ -199,7 +199,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 **Description**: borgmatic creates backup archives by reading a collection of files on a filesystem. However, this can result in inconsistent backups if the files change as borgmatic/Borg are reading them, which may pose problems for some users / use cases. A common solution today is to take advantage of the snapshotting capabilities of various filesystems like ZFS to produce a consistent view of the filesystem from a particular point in time, but those snapshots are not natively integrated with borgmatic.<br />
 **Task outline**: Implement native ZFS support in borgmatic such that a snapshot is created before backups occur and then the snapshot is removed / cleaned up afterwards. This should ideally be integrated with borgmatic via a new general-purpose filesystem snapshotting hook internal API (analogous to the existing database hook internal API already in place) so that subsequent projects can support other filesystems. Additionally, update the documentation and tests accordingly.<br />
 **Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/261)<br />
-**Possible mentors**: [@witten](https://github.com/witten), [@real-yfprojects](https://github.com/real-yfprojects) (backup mentor)
+**Possible mentors**: [@witten][witten], [@real-yfprojects][real-yfprojects] (backup mentor)
 
 Also see [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0).
 
@@ -214,7 +214,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: A recentish request to have a minimal no-frills base image and then an extended docker image with more tools included. I think we would also include the ability to provide a variable containing a string of additional packages users would like installed. This would then be processed during entry.sh and install any additional tools users wish.<br />
 **Task outline**: Develop new multi-stage Docker file and add build workflow based on Github Actions<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/6303)<br />
-**Possible mentor**: [@grantbevis](https://github.com/grantbevis), [@m3nu](https://github.com/m3nu) (backup mentor)
+**Possible mentor**: [@grantbevis][grantbevis], [@m3nu][m3nu] (backup mentor)
 
 ### Remove antiquated msmtp and ntfy images
 **Difficulty**: Easy<br />
@@ -223,7 +223,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: This has been a point of confusion for users for many years and recently we started including apprise which fulfills the duty of both msmtp and ntfy in a simpler package<br />
 **Task outline**: Remove those applications, update documentation and prepare a release to notify users about it.<br />
 **Additional details**: - <br />
-**Possible mentor**: [@grantbevis](https://github.com/grantbevis), [@m3nu](https://github.com/m3nu) (backup mentor)
+**Possible mentor**: [@grantbevis][grantbevis], [@m3nu][m3nu] (backup mentor)
 
 ### Add CI for the docker images
 **Difficulty**: Medium<br />
@@ -232,7 +232,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: Add linting (hadolint) and test builds as we currently only utilise CD to deploy the image to GitHub/Docker Hub registries: Might be worth investigating if we could run the borgmatic unit/integration tests using the docker-borgmatic image as I don't think it does currently @witten ?<br />
 **Task outline**: Research Docker linting and testing best-practices and see how similar projects are dealing with it. Then add the same to our release process, likely using Github Actions, but staying platform agnostic where possible.<br />
 **Additional details**: - <br />
-**Possible mentor**: [@grantbevis](https://github.com/grantbevis), [@m3nu](https://github.com/m3nu) (backup mentor)
+**Possible mentor**: [@grantbevis][grantbevis], [@m3nu][m3nu] (backup mentor)
 
 ### Add Systemd timer in addition to Cron timer
 **Difficulty**: Easy<br />
@@ -241,7 +241,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: Our role currently installs a cron file to run regular backup tasks. As more distributions move to use Systemd, it makes sense to move more flexible Systemd timers for scheduling backups and checking tasks.<br />
 **Task outline**: Write a Systemd timer- and service file. Test it on a live system. Then add Ansible tasks to install it and ensure it passes tests.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/31)<br />
-**Possible mentors**: [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian), [@grantbevis](https://github.com/grantbevis) (backup mentor)
+**Possible mentors**: [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian], [@grantbevis][grantbevis] (backup mentor)
 
 ### Add support for reduced NICE priority
 **Difficulty**: Medium<br />
@@ -250,7 +250,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: This is a bit related to the "Add Systemd timer" task. As you may know, it's possible to set a NICE level for Linux processes to reduce their priority. In addition Systemd supports setting CPU and IO limits. This small to medium task would add support for running backups with a reduced priority to the Ansible role. The benefit would be that backups can run in the background without interfering with normal server operation.<br />
 **Task outline**: Research and test options to set NICE priority with Cron and Systemd. Then adjust Ansible playbooks and templates and add documentation for it.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/52)<br />
-**Possible mentors**: [@m3nu](https://github.com/m3nu), [@grantbevis](https://github.com/grantbevis) (backup mentor)
+**Possible mentors**: [@m3nu][m3nu], [@grantbevis][grantbevis] (backup mentor)
 
 ### Add more validations to Molecule tests
 **Difficulty**: Medium<br />
@@ -259,4 +259,11 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Description**: We already use Molecule to test this role, but only do a few basic validations. This task would add more validations and maybe run a local backup to make sure the role works well.<br />
 **Task outline**: Research how verification is done at similar projects. Then make a list of things we like to test. Then see which ones we *can* test in the context of a Docker test.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/33) for more.<br />
-**Possible mentors**: [@m3nu](https://github.com/m3nu), [@grantbevis](https://github.com/grantbevis) (backup mentor)
+**Possible mentors**: [@m3nu][m3nu], [@grantbevis][grantbevis] (backup mentor)
+
+[m3nu]: https://github.com/m3nu
+[real-yfprojects]: https://github.com/real-yfprojects
+[Hofer-Julian]: https://github.com/Hofer-Julian
+[TW]: https://github.com/ThomasWaldmann
+[witten]: https://github.com/witten
+[grantbevis]: https://github.com/grantbevis
