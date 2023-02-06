@@ -147,7 +147,7 @@ Write unittests for the new GUI parts.<br />
 ### Advanced borg command hooks
 **Difficulty**: Medium<br />
 **Length**: 90-175 hours TODO<br />
-**Skills required**: Python, Unix<br />
+**Skills required**: Python, Unix, basic Qt<br />
 **Description**:
 Vorta already allows specifying a custom command before and after `borg create` is run. We would like to have a more versatile way to run custom commands for different hooks. For example some users want to mount a drive before every borg command and unmount it afterwards. There should be hooks for these use cases. The custom commands could also be able to modify the behaviour of Vorta, e.g. through their output or by settings environment variables. The Vorta community did already thought about different ways of implementing such a feature. <br />
 Our favourite one includes a script the user can configure that is called before and after every command. Vorta provides the script with information about the profile, repository and the hook the script is called for. The user can freely configure which commands the script executes for a given hook or set of arguments.<br />
@@ -163,6 +163,20 @@ Write documentation for this feature describing how to use it and how it works f
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 [379]: https://github.com/borgbase/vorta/issues/379
+
+### Search a file in diff and extract view
+**Difficulty**: Easy<br />
+**Length**: 90 hours<br />
+**Skills required**: Python, Qt<br />
+**Description**: Vorta has a feature for comparing two archives (backup snapshots) and a feature for extracting specific files from an archive. The dialogs of these are very similiar. They are comprised of a list of files and some view modes options.<br />
+This task adds the option to filter the files shown through a search bar. At first one should be able to search for files containing the string entered but advanced search options like filtering by file size or other attributes could be implemented as well.<br />
+**Task outline**:
+Plan out how the search bar should work and how it would fit into the existing GUI.
+Implement the search functionality in the backend (FileItemModel).
+Implement the GUI addition.
+Write unittests for the added code.<br />
+**Additional details**: NONE <br />
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Other tasks (to expand)
 - TBC: Improve modularization (hard)
