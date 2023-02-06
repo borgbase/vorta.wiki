@@ -59,8 +59,16 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 **Difficulty**: Medium<br />
 **Length**: 90 hours<br />
 **Skills required**: Python, Qt, Unix<br />
-**Description**: Sometimes error messages show the whole traceback in the GUI. This task would add a dialog for it and an option to report it on Github.<br />
-**Task outline**: There is already some code to catch errors and display a simple dialog. This task would ensure we also catch long Borg errors (maybe via return code) and extend the error dialog by hiding the detailed error description.<br />
+**Description**:
+There is already some code to catch errors and display a simple dialog. However it isn't used consistently.
+This task would add a dialog displaying the errors user friendly and a wizard for reporting an issue on Github. This task would also ensure we catch long Borg errors (maybe via return code). <br />
+**Task outline**:
+Get familiar with the kind of errors encountered in vorta and how they are handled.
+Plan out the use cases and the functionalities of the error dialog and report wizard.
+Draw a mockup of the new GUI.
+Implement the GUI as a Qt UI file.
+Do the coding needed to make the GUI functional.
+Adjust the existing vorta code to use/work with the new dialog.<br />
 **Additional details**: TODO<br />
 **Possible mentors**: [@real-yfprojects](https://github.com/real-yfprojects), [@m3nu](https://github.com/m3nu), [@Hofer-Julian](https://github.com/Hofer-Julian)
 
