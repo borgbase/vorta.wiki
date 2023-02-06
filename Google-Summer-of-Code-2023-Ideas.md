@@ -74,7 +74,6 @@ Draw a mockup of the new GUI.
 Implement the GUI as a Qt UI file.
 Do the coding needed to make the GUI functional.
 Adjust the existing vorta code to use/work with the new dialog.<br />
-**Additional details**: TODO<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Remove Paramiko dependency
@@ -99,7 +98,6 @@ Also includes test cases for all steps.<br />
 Look at each Vorta package and module to find corresponding existing tests.
 Analyse the test coverage and determine which additional tests are needed.
 Then use consistent file naming for existing tests and add missing tests (especially unit tests).<br />
-**Additional details**: TODO<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Test on live Borg binary
@@ -110,7 +108,6 @@ Then use consistent file naming for existing tests and add missing tests (especi
 **Task outline**:
 Research how to create multiple environments with different borg versions to run tests in. This might work differently in the CI (on the server) and local developer machines.
 Build a testing utility that can run the existing Vorta tests on multiple versions of Borg. (You can use a tool like Tox or write your own script.)<br /> <!-- TODO: Expand? -->
-**Additional details**: TODO<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Run backups as root
@@ -175,7 +172,6 @@ Plan out how the search bar should work and how it would fit into the existing G
 Implement the search functionality in the backend (FileItemModel).
 Implement the GUI addition.
 Write unittests for the added code.<br />
-**Additional details**: TODO <br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Implement summary line for table in source view
@@ -220,7 +216,6 @@ Implement copying mount path to the clipboard.
 Implement opening the mount location in default file explorer.
 Implement automatically opening mount location (+ corresponding setting).
 Implement quick mount action.<br />
-**Additional details**: TODO<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Other issues
