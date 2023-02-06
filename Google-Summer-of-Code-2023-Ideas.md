@@ -205,6 +205,18 @@ Refactor the code accordingly.<br />
 **Additional details**: See discussion [#1231](https://github.com/borgbase/vorta/discussions/1231) <br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
+### Enhance archive table
+**Difficulty**: Easy<br />
+**Length**: 25-50 hours<br />
+**Skills required**: Python, Qt<br />
+**Description**: Vorta comprises a table listing the archives in a borg repository. There also is a button for renaming the selected archive in another dialog. This task should implement the capability to edit the archive name inline (in the table cell) without having to open another dialog. This task should also add a column showing whether an archive was created by the user manually or by the scheduler. Beneath the archive table there is a `compact` button running `borg compact`. However this borg feature is only available since borg v1.2. The button must therefore be hidden from the GUI when using earlier borg versions.<br />
+**Task outline**:
+Add additional column to the archive table.
+Implement edit functionality.
+Hide `compact` button for borg versions <1.2<br />
+**Additional details**: TODO<br />
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+
 ### Other issues
 You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues).
 Discuss your ideas with you prospective mentors.
