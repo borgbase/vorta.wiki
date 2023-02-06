@@ -114,7 +114,7 @@ Build a testing utility that can run the existing Vorta tests on multiple versio
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Run backups as root
-**Difficulty**: Medium<br />
+**Difficulty**: Medium-hard<br />
 **Length**: 90 hours<br />
 **Skills required**: Python, Unix<br />
 **Description**: Vorta was first built for user backups. Some users also want to run it as root and backup the whole system. There are minor blocking issues to achieve this. (TODO what issues?) This task would resolve those and write documentation for it. This is a large task that needs additional Linux knowledge.<br />
