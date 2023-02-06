@@ -178,9 +178,13 @@ Write unittests for the added code.<br />
 **Additional details**: NONE <br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
+### Other issues
+You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues).
+Discuss your ideas with you prospective mentors.
+
 ### Other tasks (to expand)
 - TBC: Improve modularization (hard)
-- TBC: Improve GUI (file search in diff view, summary footer in source view, ... )
+- TBC: Improve GUI (summary footer in source view, ... )
 
 ## Borg
 
