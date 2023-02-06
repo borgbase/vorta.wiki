@@ -221,9 +221,6 @@ Hide `compact` button for borg versions <1.2<br />
 You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues).
 Discuss your ideas with you prospective mentors.
 
-### Other tasks (to expand)
-- TBC: Improve GUI ( ... )
-
 ## Borg
 
 ### Expand [Borg import tool](https://github.com/borgbackup/borg-import/)
