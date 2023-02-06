@@ -175,7 +175,20 @@ Plan out how the search bar should work and how it would fit into the existing G
 Implement the search functionality in the backend (FileItemModel).
 Implement the GUI addition.
 Write unittests for the added code.<br />
-**Additional details**: NONE <br />
+**Additional details**: TODO <br />
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+
+### Implement summary line for table in source view
+**Difficulty**: Medium-hard<br />
+**Length**: 90-175 hours<br />
+**Skills required**: Python, Qt, (basic reading C++)<br />
+**Description**: The user can configure backup sources in vorta like files or directories. These sources are displayed in a table including information about their size and number of files. We would like the table to have a summary line showing the sum of all sources for these fields. This task will require you to dig deep into Qt documentation and possibly Qt source code to find a way of implementing a summary line since such a thing isn't supported by Qt out of the box.<br />
+**Task outline**:
+Research writing custom Qt widgets and extending (subclassing) existing ones.
+Research a way to extend QTableView for showing a summary line.
+Implement summary line.
+Use custom TableView in the GUI.<br />
+**Additional details**: See discussion [#1231](https://github.com/borgbase/vorta/discussions/1231) <br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Other issues
