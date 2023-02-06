@@ -27,6 +27,7 @@ The Borg Collective is part of the Python Software Foundation. Please read about
 6. Your prospective mentors will then help you with writing your application. It is very important to check in with them on your application before submitting. Else your likelihood of being accepted shrinks drastically.
 
 During all steps communication is key. Talk to the mentors as well as other community members, take their feedback and advise into account.
+You can find more information about the process alongside tips on the [website of the PSF](https://python-gsoc.org/index.html#gettingstarted).
 
 To start coding, see the existing contributor guides for each project and setup your development environment:
 - [Vorta](https://vorta.borgbase.com/contributing/)
