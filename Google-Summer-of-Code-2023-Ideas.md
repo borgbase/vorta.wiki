@@ -127,7 +127,7 @@ Implement support for root backups.<br />
 
 ### Implement profile sidebar
 **Difficulty**: Medium<br />
-**Length**: 90-175 hours<br /> TODO
+**Length**: 90-175 hours TODO<br />
 **Skills required**: Python, Qt<br />
 **Description**:
 Vorta allows configuring profiles. A profile defines a number of sources, a backup destination, a schedule and some more settings. Currently there is a ComboBox for selecting a profile at the top of the window alongside buttons for adding or removing profiles. All profiles are active at the same time. However you can only edit the profile selected. This happens in the tabs below. The `Misc` tab is an exception. It contains the global settings that aren't associated to a profile.<br />
@@ -139,9 +139,30 @@ Remove the old profile management GUI elements.
 Implement *Misc* item and the corresponding view.
 Move global settings to the new *Misc* view.
 Create an *About* tab and add it to the new *Misc* view.
-Implement a repository management tab and add it to the new *Misc* view.<br />
+Implement a repository management tab and add it to the new *Misc* view.
+Write unittests for the new GUI parts.<br />
 **Additional details**: See issues [#801](https://github.com/borgbase/vorta/discussions/801) and [#1482](https://github.com/borgbase/vorta/issues/1482)<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+
+### Advanced borg command hooks
+**Difficulty**: Medium<br />
+**Length**: 90-175 hours TODO<br />
+**Skills required**: Python, Unix<br />
+**Description**:
+Vorta already allows specifying a custom command before and after `borg create` is run. We would like to have a more versatile way to run custom commands for different hooks. For example some users want to mount a drive before every borg command and unmount it afterwards. There should be hooks for these use cases. The custom commands could also be able to modify the behaviour of Vorta, e.g. through their output or by settings environment variables. The Vorta community did already thought about different ways of implementing such a feature. <br />
+Our favourite one includes a script the user can configure that is called before and after every command. Vorta provides the script with information about the profile, repository and the hook the script is called for. The user can freely configure which commands the script executes for a given hook or set of arguments.<br />
+**Task outline**:
+Read [this thread][379]. Inform yourself about the use cases this feature might be able to help with.
+Plan out the details of how this feature should work.
+Implement GUI widget to configure the script.
+Write code that makes vorta run the script for each hook and provides it with the correct arguments.
+Write unittests for the implemented feature(s).
+Write script template that allows users to get started quickly with configuring custom commands for common use cases.
+Write documentation for this feature describing how to use it and how it works from a user perspective.<br />
+**Additional details**: See issue [#379][379]<br />
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+
+[379]: https://github.com/borgbase/vorta/issues/379
 
 ### Other tasks (to expand)
 - TBC: Improve modularization (hard)
