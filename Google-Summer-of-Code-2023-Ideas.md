@@ -123,7 +123,7 @@ Research ways of running vorta as root on Linux and possible ways to only run bo
 Weigh up the advantages and disadvantages of the options and decide on a way to implement.
 Implement support for root backups.<br />
 **Additional details**: See issues [#801](https://github.com/borgbase/vorta/discussions/801) and [#1482](https://github.com/borgbase/vorta/issues/1482)<br />
-**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu]
 
 ### Implement profile sidebar
 **Difficulty**: Medium<br />
