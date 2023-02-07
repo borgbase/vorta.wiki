@@ -63,7 +63,7 @@ Implement as Qt UI file. Implement parsing exclusion rules to Borg input.<br />
 
 ### Error handling and report dialog/wizard
 **Difficulty**: Medium<br />
-**Length**: 90 hours<br />
+**Length**: 100 hours<br />
 **Skills required**: Python, Qt, Unix<br />
 **Description**:
 There is already some code to catch errors and display a simple dialog. However it isn't used consistently.
@@ -103,7 +103,7 @@ Then use consistent file naming for existing tests and add missing tests (especi
 
 ### Test on live Borg binary
 **Difficulty**: Medium<br />
-**Length**: 175 hours<br />
+**Length**: 100-175 hours<br />
 **Skills required**: Python, Unix, Shell<br />
 **Description**: Currently we test on static mock files of Borg JSON output. That means our tests don't actually run Borg, but take some existing output. This is not optimal because we already support 3 major Borg versions and can only add mock files for one. This task would improve testing to run on multiple actual Borg versions/binaries. <br />
 **Task outline**:
@@ -113,7 +113,7 @@ Build a testing utility that can run the existing Vorta tests on multiple versio
 
 ### Run backups as root
 **Difficulty**: Medium-hard<br />
-**Length**: 90 hours<br />
+**Length**: 100 hours<br />
 **Skills required**: Python, Unix<br />
 **Description**: Vorta was first built for user backups. Some users also want to run it as root and backup the whole system. There are minor blocking issues to achieve this. <!-- TODO what issues? --> This task would resolve those and write documentation for it. This is a large task that needs additional Linux knowledge.<br />
 **Task outline**:
@@ -125,7 +125,7 @@ Implement support for root backups.<br />
 
 ### Implement profile sidebar
 **Difficulty**: Medium<br />
-**Length**: 90-175 hours TODO<br />
+**Length**: 125-175 hours<br />
 **Skills required**: Python, Qt<br />
 **Description**:
 Vorta allows configuring profiles. A profile defines a number of sources, a backup destination, a schedule and some more settings. Currently there is a ComboBox for selecting a profile at the top of the window alongside buttons for adding or removing profiles. All profiles are active at the same time. However you can only edit the profile selected. This happens in the tabs below. The `Misc` tab is an exception. It contains the global settings that aren't associated to a profile.<br />
@@ -144,7 +144,7 @@ Write unittests for the new GUI parts.<br />
 
 ### Advanced borg command hooks
 **Difficulty**: Medium<br />
-**Length**: 90-175 hours TODO<br />
+**Length**: 150-175 hours<br />
 **Skills required**: Python, Unix, basic Qt<br />
 **Description**:
 Vorta already allows specifying a custom command before and after `borg create` is run. We would like to have a more versatile way to run custom commands for different hooks. For example some users want to mount a drive before every borg command and unmount it afterwards. There should be hooks for these use cases. The custom commands could also be able to modify the behaviour of Vorta, e.g. through their output or by settings environment variables. The Vorta community did already thought about different ways of implementing such a feature. <br />
@@ -164,7 +164,7 @@ Write documentation for this feature describing how to use it and how it works f
 
 ### Search a file in diff and extract view
 **Difficulty**: Easy<br />
-**Length**: 90 hours<br />
+**Length**: 100 hours<br />
 **Skills required**: Python, Qt<br />
 **Description**: Vorta has a feature for comparing two archives (backup snapshots) and a feature for extracting specific files from an archive. The dialogs of these are very similiar. They are comprised of a list of files and some view modes options.<br />
 This task adds the option to filter the files shown through a search bar. At first one should be able to search for files containing the string entered but advanced search options like filtering by file size or other attributes could be implemented as well.<br />
@@ -177,7 +177,7 @@ Write unittests for the added code.<br />
 
 ### Implement summary line for table in source view
 **Difficulty**: Medium-hard<br />
-**Length**: 90-175 hours<br />
+**Length**: 100 hours<br />
 **Skills required**: Python, Qt, (basic reading C++)<br />
 **Description**: The user can configure backup sources in vorta like files or directories. These sources are displayed in a table including information about their size and number of files. We would like the table to have a summary line showing the sum of all sources for these fields. This task will require you to dig deep into Qt documentation and possibly Qt source code to find a way of implementing a summary line since such a thing isn't supported by Qt out of the box.<br />
 **Task outline**:
@@ -239,8 +239,8 @@ Discuss your ideas with you prospective mentors.
 **Length**: 350 hours<br />
 **Skills required**: Python, Unix<br />
 **Description**: This is a large task, but doesn't require in-depth Borg knowledge. It would involve adding support for additional hardlink-based backup tools. So those users can migrate their existing backups into Borg.<br />
-**Task outline**: Together with Borg maintainers you will decide on which backup tools to support for importing. Then research their format and add the import code and test cases. (TODO: Expand + confirm)<br />
-**Additional details**: TODO<br />
+**Task outline**: Together with Borg maintainers you will decide on which backup tools to support for importing. Then research their format and add the import code and test cases. <!-- (TODO: Expand + confirm) --> <br />
+<!-- **Additional details**: TODO<br /> -->
 **Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
 
 ### Comparison with other backup tools
