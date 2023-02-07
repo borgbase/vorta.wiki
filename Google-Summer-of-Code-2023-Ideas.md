@@ -115,7 +115,7 @@ Build a testing utility that can run the existing Vorta tests on multiple versio
 **Difficulty**: Medium-hard<br />
 **Length**: 90 hours<br />
 **Skills required**: Python, Unix<br />
-**Description**: Vorta was first built for user backups. Some users also want to run it as root and backup the whole system. There are minor blocking issues to achieve this. (TODO what issues?) This task would resolve those and write documentation for it. This is a large task that needs additional Linux knowledge.<br />
+**Description**: Vorta was first built for user backups. Some users also want to run it as root and backup the whole system. There are minor blocking issues to achieve this. <!-- TODO what issues? --> This task would resolve those and write documentation for it. This is a large task that needs additional Linux knowledge.<br />
 **Task outline**:
 Research ways of running vorta as root on Linux and possible ways to only run borg subcommands as root (polkit, sudo, root install, ...).
 Weigh up the advantages and disadvantages of the options and decide on a way to implement.
@@ -129,7 +129,7 @@ Implement support for root backups.<br />
 **Skills required**: Python, Qt<br />
 **Description**:
 Vorta allows configuring profiles. A profile defines a number of sources, a backup destination, a schedule and some more settings. Currently there is a ComboBox for selecting a profile at the top of the window alongside buttons for adding or removing profiles. All profiles are active at the same time. However you can only edit the profile selected. This happens in the tabs below. The `Misc` tab is an exception. It contains the global settings that aren't associated to a profile.<br />
-In this task you will implement a sidebar next to the tab widget that replaces the current way of selecting a profile to edit. The sidebar should be comprised of a list with the configured profiles that can be selected and a visually distinct *Misc* item that gives access to the global settings. The old *Misc* tab will be removed in favour of this new user interface. The new *Misc* item now provides space for an about view and a way to manage profiles configured in Vorta.
+In this task you will implement a sidebar next to the tab widget that replaces the current way of selecting a profile to edit. The sidebar should be comprised of a list with the configured profiles that can be selected and a visually distinct *Misc* item that gives access to the global settings. The old *Misc* tab will be removed in favour of this new user interface. The new *Misc* item now provides space for an about view and a way to manage profiles configured in Vorta. <br/>
 **Task outline**:
 Implement the profile list that will be part of the sidebar.
 Add buttons for editing the profile list.
@@ -220,12 +220,13 @@ Implement quick mount action.<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Add a log viewer / analyser
-**Difficulty**: Easy<br />
-**Length**: TBD<br />
+**Difficulty**: Medium<br />
+**Length**: 125-150 hours<br />
 **Skills required**: Python, Qt<br />
-**Description**: Currently Vorta just shows 0, 1 or 2 to inform about borg's return code and users have to wonder about what that could mean. It needs to offer a borg log file view, so that users can find more information about problems and also about successful runs. The log file view could colour the log lines according to their log level (e.g. display ERROR in red).<br />
-**Task outline**: TBD<br />
-**Possible mentors**: TBD
+**Description**: Currently Vorta just shows 0, 1 or 2 to inform about borg's return code and users have to wonder about what that could mean. It needs to offer a borg log file view, so that users can find more information about problems and also about successful runs. The log file view could colour the log lines according to their log level (e.g. display ERROR in red). A more advanced log line highlighter would be even better. The log viewer should also allowing filtering log lines by application session, borg command and other attributes.<br />
+**Task outline**: Plan out how the log file viewer would integrate into the existing GUI. Plan out how the log file viewer should work from a user perspective. Draw a GUI mockup. Implement the GUI as a Qt UI file. Implement the logic of the new dialog. Implement filtering logs. Implement log syntax highlighting. Write unittests throughtout the process.<br />
+**Additional details**: See issue [#1483](https://github.com/borgbase/vorta/issues/1483) <br/>
+**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Other issues
 You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues).
