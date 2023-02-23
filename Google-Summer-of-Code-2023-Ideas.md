@@ -215,19 +215,6 @@ Implement as Qt UI file. Implement parsing exclusion rules to Borg input.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/vorta/issues/907) for discussions about the GUI part and [here](https://github.com/borgbase/vorta/issues/907#issuecomment-1282309557) for suggested exclusion rules.<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
-### ~~Improve modularization of Vorta source~~ (for later)
-**Difficulty**: (Very) Hard<br />
-**Length**: 350 hours<br />
-**Skills required**: Python, software architecture, basic Qt<br />
-**Description**: The number of issues that are hard to solve because of flaws in the architecture of vorta's source code is growing. A overhaul of the architecture might be needed or at least extensive refactoring. This not an easy task. Besides requiring a lot of refactoring efford, it also requires getting a complete picture of the vorta code base. If you don't have experience and knowledge in software architecture you shouldn't choose to tackle this task.<br />
-**Task outline**:
-Delve deep into the source code.
-Create an overview over the current architecture.
-Identify architectural issues -- in regards to hard to solve bugs and feature requests also.
-Plan out the architectural changes needed.
-Refactor the code accordingly.<br />
-**Additional details**: See discussion [#1231](https://github.com/borgbase/vorta/discussions/1231) <br />
-**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Other issues
 You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues).
