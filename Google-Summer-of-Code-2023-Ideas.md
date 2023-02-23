@@ -215,7 +215,7 @@ Implement as Qt UI file. Implement parsing exclusion rules to Borg input.<br />
 **Additional details**: See [this issue](https://github.com/borgbase/vorta/issues/907) for discussions about the GUI part and [here](https://github.com/borgbase/vorta/issues/907#issuecomment-1282309557) for suggested exclusion rules.<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
-### Improve modularization of vorta source
+### ~~Improve modularization of Vorta source~~ (for later)
 **Difficulty**: (Very) Hard<br />
 **Length**: 350 hours<br />
 **Skills required**: Python, software architecture, basic Qt<br />
