@@ -2,7 +2,7 @@
 
 This idea page is for multiple Borg-related projects listed below. In short what each project does:
 
-- **Borg** is a Python-based backup tool. You can use it to keep versions of your folders in a "repository". It will also compress, encrypt and deduplicate those files. [Repository for Borg](https://github.com/borgbackup/borg/)
+- **Borg** is a Python-based file backup tool. It can also compress, encrypt/authenticate and deduplicate the data. [Repository for Borg](https://github.com/borgbackup/borg/)
 - **Borgmatic** is a CLI wrapper for it that keeps settings and runs pre- and post-backup tasks. It basically helps manage your Borg repos, settings and tasks that go with it. It also deals with monitoring. [Repository for Borgmatic](https://projects.torsion.org/borgmatic-collective/borgmatic)
 - **Vorta** is a desktop GUI for Borg. It sits in your task bar and runs backups in the background. You can also use it to view and restore different versions of your files. Vorta officially supports Linux and MacOS while the community is currently testing running vorta on Windows. Our latest release was downloaded over 9000 times via flathub or the MacOS installer. However many users install Vorta from the package repository of their Linux distribution. [Repository for Vorta](https://github.com/borgbase/vorta/)
 
