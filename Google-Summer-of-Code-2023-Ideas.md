@@ -47,7 +47,7 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 
 ## Vorta
 
-### Remove Paramiko dependency
+### ~~Remove Paramiko dependency~~ (Done ✅)
 **Difficulty**: Easy<br />
 **Length**: 25 hours<br />
 **Skills required**: Python, Unix, OpenSSH<br />
