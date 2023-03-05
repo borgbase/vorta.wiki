@@ -301,7 +301,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 **Additional details**: See a [related ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/345)<br />
 **Possible mentors**: [@witten][witten], [@real-yfprojects][real-yfprojects] (backup mentor)
 
-### Backup and restore SQLite databases
+### ~~Backup and restore SQLite databases~~ (Done ✅)
 **Difficulty**: Medium<br />
 **Length**: 125 hours<br />
 **Skills required**: Python, Linux, relational database administration basics (especially SQLite)<br />
