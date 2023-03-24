@@ -369,7 +369,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Skills required**: Docker, Linux, Shell<br />
 **Description**: A recentish request to have a minimal no-frills base image and then an extended docker image with more tools included. I think we would also include the ability to provide a variable containing a string of additional packages users would like installed. This would then be processed during entry.sh and install any additional tools users wish.<br />
 **Task outline**: Develop new multi-stage Docker file and add build workflow based on Github Actions<br />
-**Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/6303)<br />
+**Additional details**: See [this issue](https://github.com/borgmatic-collective/docker-borgmatic/issues/144)<br />
 **Possible mentor**: [@grantbevis][grantbevis], [@m3nu][m3nu] (backup mentor)
 
 ### Add CI for the docker images
