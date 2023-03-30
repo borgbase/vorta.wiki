@@ -178,7 +178,6 @@ Move global settings to the new *Misc* view.
 Create an *About* tab and add it to the new *Misc* view.
 Implement a repository management tab and add it to the new *Misc* view.
 Write unittests for the new GUI parts.<br />
-**Additional details**: See issues [#801](https://github.com/borgbase/vorta/discussions/801) and [#1482](https://github.com/borgbase/vorta/issues/1482)<br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Advanced borg command hooks
