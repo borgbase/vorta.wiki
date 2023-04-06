@@ -334,7 +334,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Additional details**: - <br />
 **Possible mentor**: [@grantbevis][grantbevis], [@m3nu][m3nu] (backup mentor)
 
-### Add Systemd timer in addition to Cron timer
+### ~~Add Systemd timer in addition to Cron timer~~ (DONE)
 **Difficulty**: Easy<br />
 **Length**: 45 hours<br />
 **Skills required**: Ansible, Linux, Systemd<br />
