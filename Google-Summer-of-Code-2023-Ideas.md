@@ -344,7 +344,7 @@ For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/do
 **Possible mentors**: [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian], [@grantbevis][grantbevis] (backup mentor)
 
 
-### Add support for reduced NICE priority
+### ~~Add support for reduced NICE priority~~ (DONE)
 **Difficulty**: Medium<br />
 **Length**: 45 hours<br />
 **Skills required**: Ansible, Linux, Systemd<br />
