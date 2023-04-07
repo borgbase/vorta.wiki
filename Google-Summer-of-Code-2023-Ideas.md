@@ -1,3 +1,8 @@
+
+**:exclamation: The application deadline has passed. The accepted projects will be announced by Google on May 4th. :exclamation:**
+<br>
+<br>
+
 # Introduction
 
 This idea page is for multiple Borg-related projects listed below. In short what each project does:
@@ -18,6 +23,8 @@ GSoC is a program that allows students and open source beginners to learn contri
 The Borg Collective is part of the Python Software Foundation. Please read about our [expectations](https://wiki.python.org/moin/SummerOfCode/Expectations).
 
 ## Getting Started
+
+**:exclamation: The application deadline has passed. The accepted projects will be announced by Google on May 4th. :exclamation:**
 
 1. Get in touch on [Github](https://github.com/borgbase/vorta/issues/1583) or [IRC](https://matrix.to/#/#vorta:matrix.org) and tell us that you are interested in one of our projects. This doesn't represent any commitment to apply as a contributor. You can choose to apply for a different project at any time.
 2. Select an easy issue which are tagged/labelled with `good first issue` and try solving it. (view such issues in each project: [Vorta](https://github.com/borgbase/vorta/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [Borg](https://github.com/borgbackup/borg/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [Borgmatic](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0)) This allows you to get to know the project and its source code. This helps you determining whether it suits you and whether you want to apply as a contributor. Solving an issue and opening a pull request (PR) for it will also be required for applying.
