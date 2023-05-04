@@ -1,2 +1,2 @@
 ## Google Summer of Code
-- [2023](Google-Summer-of-Code-2023-Ideas)
+- [2023 Project Ideas](Google-Summer-of-Code-2023-Ideas)
