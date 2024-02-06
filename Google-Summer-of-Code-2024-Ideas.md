@@ -42,7 +42,7 @@ Don't hesitate to point out the problems, so we can help you out as well as impr
 
 # Project Ideas
 
-These are tasks you can work on. You can combine any number of tasks, so they add up to a full- or part time project. You can also suggest your own tasks to supplement the ones below. Especially if they are related. Keep in mind that this is not about picking the easiest tasks, but learning something that will be useful later. It's best to pick tasks from a single project, so you can work with the same mentor the whole time.
+These are tasks you can work on. **You can combine any number of tasks, so they add up to a full- or part time project.** You can also suggest your own tasks to supplement the ones below. Especially if they are related. Keep in mind that this is not about picking the easiest tasks, but learning something that will be useful later. It's best to pick tasks from a single project, so you can work with the same mentor the whole time.
 
 
 ## Vorta
