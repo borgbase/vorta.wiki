@@ -47,6 +47,8 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 
 ## Vorta
 
+#1924 support BORG_EXIT_CODES=modern
+
 #1918 add UI for borg key backup
 
 #1852 RTL scripts support (a mentor with some experience with that would be good)
