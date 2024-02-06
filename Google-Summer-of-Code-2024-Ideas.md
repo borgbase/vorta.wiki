@@ -47,6 +47,10 @@ These are tasks you can work on. You can combine any number of tasks, so they ad
 
 ## Vorta
 
+#1918 add UI for borg key backup
+
+#1852 RTL scripts support (a mentor with some experience with that would be good)
+
 ### Error handling and report dialog/wizard
 **Difficulty**: Medium<br />
 **Length**: 100 hours<br />
