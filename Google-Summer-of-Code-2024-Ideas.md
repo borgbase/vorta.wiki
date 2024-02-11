@@ -47,15 +47,9 @@ These are tasks you can work on. **You can combine any number of tasks, so they 
 
 ## Vorta
 
-#1924 support BORG_EXIT_CODES=modern
-
-#1918 add UI for borg key backup
-
-#1852 RTL scripts support (a mentor with some experience with that would be good)
-
 ### Error handling and report dialog/wizard
 **Difficulty**: Medium<br />
-**Length**: 100 hours<br />
+**Length**: 90 hours<br />
 **Skills required**: Python, Qt, Unix<br />
 **Description**:
 There is already some code to catch errors and display a simple dialog. However it isn't used consistently.
@@ -71,7 +65,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 
 ### Expand built-in exclusions
 **Difficulty**: Easy<br />
-**Length**: 100 hours<br />
+**Length**: 90 hours<br />
 **Skills required**: Python, Qt, Regex, Linux<br />
 **Description**: Last year we added a new exclusion dialog. It allows to ship presets that users can easily exclude in their backups. E.g. to exclude all webdev files. This task would look into how to best add more built-in exclusions while keeping the proecess maintainable.<br />
 **Task outline**:
@@ -83,7 +77,7 @@ Implement any changes needed in Exclusion dialog<br />
 
 ### Run backups as root
 **Difficulty**: Medium-hard<br />
-**Length**: 100 hours<br />
+**Length**: 90 hours<br />
 **Skills required**: Python, Unix<br />
 **Description**: Vorta was first built for user backups. Some users also want to run it as root and backup the whole system. There are minor blocking issues to achieve this. <!-- TODO what issues? --> This task would resolve those and write documentation for it. This is a large task that needs additional Linux knowledge.<br />
 **Task outline**:
@@ -96,7 +90,7 @@ Implement support for root backups.<br />
 
 ### Add a log viewer / analyser
 **Difficulty**: Medium<br />
-**Length**: 125-150 hours<br />
+**Length**: 175 hours<br />
 **Skills required**: Python, Qt<br />
 **Description**: Currently Vorta just shows 0, 1 or 2 to inform about borg's return code and users have to wonder about what that could mean. It needs to offer a borg log file view, so that users can find more information about problems and also about successful runs. The log file view could colour the log lines according to their log level (e.g. display ERROR in red). A more advanced log line highlighter would be even better. The log viewer should also allowing filtering log lines by application session, borg command and other attributes.<br />
 **Task outline**: Plan out how the log file viewer would integrate into the existing GUI. Plan out how the log file viewer should work from a user perspective. Draw a GUI mockup. Implement the GUI as a Qt UI file. Implement the logic of the new dialog. Implement filtering logs. Implement log syntax highlighting. Write unittests throughtout the process.<br />
@@ -105,7 +99,7 @@ Implement support for root backups.<br />
 
 ### Advanced borg command hooks
 **Difficulty**: Medium<br />
-**Length**: 150-175 hours<br />
+**Length**: 175 hours<br />
 **Skills required**: Python, Unix, basic Qt<br />
 **Description**:
 Vorta already allows specifying a custom command before and after `borg create` is run. We would like to have a more versatile way to run custom commands for different hooks. For example some users want to mount a drive before every borg command and unmount it afterwards. There should be hooks for these use cases. The custom commands could also be able to modify the behaviour of Vorta, e.g. through their output or by settings environment variables. The Vorta community did already thought about different ways of implementing such a feature. <br />
@@ -125,37 +119,24 @@ Write documentation for this feature describing how to use it and how it works f
 
 ### Other issues
 You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues).
-Discuss your ideas with you prospective mentors.
+Discuss your ideas with you prospective mentors. Some possible options:
+
+- #1924 support BORG_EXIT_CODES=modern
+- #1918 add UI for borg key backup
+- #1852 RTL scripts support (a mentor with some experience with that would be good)
+
 
 
 
 ## Borg
 
-### Add `--format` option to `borg diff` command
+### Infrastructure: Update shell completions and video update for Borg v2
 **Difficulty**: Easy<br />
-**Length**: 25 hours<br />
-**Skills required**: Python, Unix<br />
-**Description**: The similar `borg list` command already has a format option. This small task would add the same to `borg diff`.<br />
-**Task outline**: This is a great starter task to find your way around the Borg codebase and make small edits.<br />
-**Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/4634)<br />
-**Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
-
-### Update shell completions for Borg v2
-**Difficulty**: Easy<br />
-**Length**: 25 hours<br />
-**Skills required**: Python, Shell<br />
-**Description**: For the next release of Borg, a few commands have changed subtly. This small task would update shell completions for popular shells, like Zsh.<br />
-**Task outline**: Review existing completions and adjust and test them for Borg v2<br />
+**Length**: 90 hours<br />
+**Skills required**: Python, Shell, reStructuredText<br />
+**Description**: For the next release of Borg, a few commands have changed subtly. This small task would update shell completions for popular shells, like Zsh. Borg's [website](https://borgbackup.readthedocs.io/en/stable/) shows a quick intro video that demonstrates how Borg works at a high level. There was already some work to automate the creation of this video, but still needs an update to cover the upcoming v2 release.<br />
+**Task outline**: Review existing completions and video and adjust and test them for Borg v2<br />
 **Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/7011)<br />
-**Possible mentors**: [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian], backup mentor: [@ThomasWaldmann][TW]
-
-### Update intro video
-**Difficulty**: Easy<br />
-**Length**: 25 hours<br />
-**Skills required**: Shell, reStructuredText<br />
-**Description**: Borg's [website](https://borgbackup.readthedocs.io/en/stable/) shows a quick intro video that demonstrates how Borg works at a high level. There was already some work to automate the creation of this video, but still needs an update to cover the upcoming v2 release.<br />
-**Task outline**: Review the existing script to create videos and adjust them for Borg v2<br />
-**Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/6303)<br />
 **Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
 
 ### Comparison with other backup tools
@@ -167,7 +148,7 @@ Discuss your ideas with you prospective mentors.
 **Additional details**: Some work on this was already done for [our docs](https://docs.borgbase.com/setup/) and a [recent benchmark](https://github.com/borgbase/benchmarks).<br />
 **Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
 
-### Expand [Borg import tool](https://github.com/borgbackup/borg-import/)
+### Expand [Borg import tool](https://github.com/borgbackup/borg-import/) (low priority)
 **Difficulty**: Medium<br />
 **Length**: 350 hours<br />
 **Skills required**: Python, Unix<br />
@@ -191,7 +172,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 
 ### MySQL/MariaDB database directory format support
 **Difficulty**: Medium<br />
-**Length**: 40 hours<br />
+**Length**: 90 hours<br />
 **Skills required**: Python, Linux, MySQL/MariaDB<br />
 **Description**: Today borgmatic supports dumping MySQL/MariaDB databases directly to Borg for backup purposes and also restoring them directly from Borg. However, borgmatic does not support the MySQL/MariaDB `directory` format for database dumps currently.<br />
 **Task outline**: Implement a new `directory` value (or maybe `tab`?) for the existing MySQL/MariaDB `format` configuration options. When that's set, pass the relevant option (`--tab=...`?) to `mysqldump` so that database dumps are dumped into a directory instead of as a single file. Note that this will have to bypass the existing streaming to named pipe logic since a directory can't be streamed that way. Also note that there are separate MySQL and MariaDB hooks, which would both need similar updates to support this feature.<br />
@@ -199,7 +180,7 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 
 ### Docker/Podman container backups
 **Difficulty**: Medium<br />
-**Length**: 80 hours<br />
+**Length**: 90 hours<br />
 **Skills required**: Python, Linux, Docker/Podman<br />
 **Description**: borgmatic has a variety of hooks for dumping non-filesystem data sources like databases, but now there's also a need to dump containers or container volumes for backup.<br />
 **Task outline**: Implement a new borgmatic hook or multiple hooks for dumping and restoring containers or container volumes. Test against both Docker and Podman.<br />
@@ -211,10 +192,19 @@ Also see [good first issues](https://projects.torsion.org/borgmatic-collective/b
 ## DevOps and Packaging
 For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) and [Ansible role](https://github.com/borgbase/ansible-role-borgbackup)
 
-
-### Add more validations to Molecule tests
+### Update Ansible role for new Borgmatic config file format
 **Difficulty**: Medium<br />
-**Length**: 75 hours<br />
+**Length**: 90 hours<br />
+**Skills required**: Ansible, Docker, Linux<br />
+**Description**: Borgmatic's config file format has rapidly changed and our Ansible role hasn't fully caught up yet. This project would work on adding the new file format as template, adjust testing and add a condition on when to use which version. Also address smaller issues related to recent Borgmatic updates, like database hooks.<br />
+**Task outline**: Research how verification is done at similar projects. Then make a list of things we like to test. Then see which ones we *can* test in the context of a Docker test.<br />
+**Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/145) for more.<br />
+**Possible mentors**: [@m3nu][m3nu]
+
+
+### Add more validations to Molecule tests (low priority)
+**Difficulty**: Medium<br />
+**Length**: 90 hours<br />
 **Skills required**: Ansible, Molecule, Docker, Linux<br />
 **Description**: We already use Molecule to test this role, but only do a few basic validations. This task would add more validations and maybe run a local backup to make sure the role works well.<br />
 **Task outline**: Research how verification is done at similar projects. Then make a list of things we like to test. Then see which ones we *can* test in the context of a Docker test.<br />
