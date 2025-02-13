@@ -47,6 +47,31 @@ These are tasks you can work on. **You can combine any number of tasks, so they 
 
 ## Vorta
 
+### Unify file selector
+**Difficulty**: Medium<br />
+**Length**: 90 hours<br />
+**Skills required**: Python, Qt<br />
+**Description**:
+Currently we have 2 file selectors for files and folders due to limitations in Qt. This project would use a custom Qt file selector class to unify them.<br />
+**Possible mentors**: [@m3nu][m3nu]
+
+### Change repository password
+**Difficulty**: Medium<br />
+**Length**: 90 hours<br />
+**Skills required**: Python, Qt<br />
+**Description**:
+Currently there is no way to change the Borg repository passphrase. See [this issue](https://github.com/borgbase/vorta/issues/303) for more.<br />
+**Possible mentors**: [@m3nu][m3nu]
+
+### Speed up Extract dialog, better logging
+**Difficulty**: Medium<br />
+**Length**: 90 hours<br />
+**Skills required**: Python, Qt<br />
+**Description**:
+If there are hundreds of thousands of files, it can take a while for the Extract dialog to parse the list of files from Borg. This project would try to speed it up and also give better logging by removing the secondary logging below the Archive table. See [this](https://github.com/borgbase/vorta/issues/1570) related issue.<br />
+**Possible mentors**: [@m3nu][m3nu]
+
+
 ### Error handling and report dialog/wizard
 **Difficulty**: Medium<br />
 **Length**: 90 hours<br />
