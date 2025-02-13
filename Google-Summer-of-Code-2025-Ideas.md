@@ -19,7 +19,7 @@ The Borg Collective is part of the Python Software Foundation. Please read about
 
 ## Getting Started
 
-1. Get in touch on [Github](https://github.com/borgbase/vorta/issues/1583) or [IRC](https://matrix.to/#/#vorta:matrix.org) and tell us that you are interested in one of our projects. This doesn't represent any commitment to apply as a contributor. You can choose to apply for a different project at any time.
+1. Get in touch on [Github](https://github.com/borgbase/vorta/issues/2203) or [IRC](https://matrix.to/#/#vorta:matrix.org) and tell us that you are interested in one of our projects. This doesn't represent any commitment to apply as a contributor. You can choose to apply for a different project at any time.
 2. Select an easy issue which are tagged/labelled with `good first issue` and try solving it. (view such issues in each project: [Vorta](https://github.com/borgbase/vorta/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [Borg](https://github.com/borgbackup/borg/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [Borgmatic](https://projects.torsion.org/borgmatic-collective/borgmatic/issues?q=&type=all&state=open&labels=52&milestone=0&assignee=0&poster=0)) This allows you to get to know the project and its source code. This helps you determining whether it suits you and whether you want to apply as a contributor. Solving an issue and opening a pull request (PR) for it will also be required for applying.
 3. Before working on an issue, please comment and make sure it's assigned to you, so no duplicate work is done. Also outline *how* you plan on solving the issue, so you are on the right track from the start. We can give you some hints on how to go about, but we also want to see how you manage on your own.
 4. Open a PR fixing the issue. We will then review it as usual. Don't feel discouraged if the reviewer requests changes to your PR. This doesn't question your skills. We just want the code to meet our (formal) standards.
@@ -75,27 +75,6 @@ Implement any changes needed in Exclusion dialog<br />
 **Additional details**: See discussion [#1231](https://github.com/borgbase/vorta/discussions/1231) <br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
-### Run backups as root
-**Difficulty**: Medium-hard<br />
-**Length**: 90 hours<br />
-**Skills required**: Python, Unix<br />
-**Description**: Vorta was first built for user backups. Some users also want to run it as root and backup the whole system. There are minor blocking issues to achieve this. <!-- TODO what issues? --> This task would resolve those and write documentation for it. This is a large task that needs additional Linux knowledge.<br />
-**Task outline**:
-Research ways of running vorta as root on Linux and possible ways to only run borg subcommands as root (polkit, sudo, root install, ...).
-Weigh up the advantages and disadvantages of the options and decide on a way to implement.
-Implement support for root backups.<br />
-**Additional details**: See issues [#801](https://github.com/borgbase/vorta/discussions/801) and [#1482](https://github.com/borgbase/vorta/issues/1482)<br />
-**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu]
-
-
-### Add a log viewer / analyser
-**Difficulty**: Medium<br />
-**Length**: 175 hours<br />
-**Skills required**: Python, Qt<br />
-**Description**: Currently Vorta just shows 0, 1 or 2 to inform about borg's return code and users have to wonder about what that could mean. It needs to offer a borg log file view, so that users can find more information about problems and also about successful runs. The log file view could colour the log lines according to their log level (e.g. display ERROR in red). A more advanced log line highlighter would be even better. The log viewer should also allowing filtering log lines by application session, borg command and other attributes.<br />
-**Task outline**: Plan out how the log file viewer would integrate into the existing GUI. Plan out how the log file viewer should work from a user perspective. Draw a GUI mockup. Implement the GUI as a Qt UI file. Implement the logic of the new dialog. Implement filtering logs. Implement log syntax highlighting. Write unittests throughtout the process.<br />
-**Additional details**: See issue [#1483](https://github.com/borgbase/vorta/issues/1483) <br/>
-**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
 ### Advanced borg command hooks
 **Difficulty**: Medium<br />
@@ -146,15 +125,6 @@ Discuss your ideas with you prospective mentors. Some possible options:
 **Description**: This would help users decide on the backup tool to use. Naturally there is no single best option for all use cases. This large task includes less programming and more research and qualitative work. You may need to write some scripts for benchmarking.<br />
 **Task outline**: First step would be to determine the features to use for comparing. Then do qualitative research to find them for each backup tool. Finally set up a benchmarking process for quantitative comparison.<br />
 **Additional details**: Some work on this was already done for [our docs](https://docs.borgbase.com/setup/) and a [recent benchmark](https://github.com/borgbase/benchmarks).<br />
-**Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
-
-### Expand [Borg import tool](https://github.com/borgbackup/borg-import/) (low priority)
-**Difficulty**: Medium<br />
-**Length**: 350 hours<br />
-**Skills required**: Python, Unix<br />
-**Description**: This is a large task, but doesn't require in-depth Borg knowledge. It would involve adding support for additional hardlink-based backup tools. So those users can migrate their existing backups into Borg.<br />
-**Task outline**: Together with Borg maintainers you will decide on which backup tools to support for importing. Then research their format and add the import code and test cases. <!-- (TODO: Expand + confirm) --> <br />
-<!-- **Additional details**: TODO<br /> -->
 **Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
 
 Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
