@@ -63,6 +63,15 @@ Currently we have 2 file selectors for files and folders due to limitations in Q
 Currently there is no way to change the Borg repository passphrase. See [this issue](https://github.com/borgbase/vorta/issues/303) for more.<br />
 **Possible mentors**: [@m3nu][m3nu]
 
+
+### File selector dialog for excluded files and folders
+**Difficulty**: Small to Medium<br />
+**Length**: 90 hours<br />
+**Skills required**: Python, Qt<br />
+**Description**:
+This will allow users to use a file selector dialog to add excluded file paths. Instead of pasting or writing match expressions. See also [this issue](https://github.com/borgbase/vorta/issues/2144)<br />
+**Possible mentors**: [@m3nu][m3nu]
+
 ### Speed up Extract dialog, better logging
 **Difficulty**: Medium<br />
 **Length**: 90 hours<br />
