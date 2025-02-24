@@ -184,11 +184,19 @@ Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is
 
 ### Docker/Podman container backups
 **Difficulty**: Medium<br />
-**Length**: 90 hours<br />
+**Length**: 120 hours<br />
 **Skills required**: Python, Linux, Docker/Podman<br />
 **Description**: borgmatic has a variety of hooks for dumping non-filesystem data sources like databases, but now there's also a need to dump containers or container volumes for backup.<br />
 **Task outline**: Implement a new borgmatic hook or multiple hooks for dumping and restoring containers or container volumes. Test against both Docker and Podman.<br />
 **Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/685) for design and implementation ideas, and check out the related linked tickets there for prior discussion on the general topic of borgmatic and container backups.
+
+### KVM snapshot backups
+**Difficulty**: Medium<br />
+**Length**: 100 hours<br />
+**Skills required**: Python, Linux, KVM/libvirt<br />
+**Description**: borgmatic has a variety of hooks for dumping data sources like databases and filesystem snapshots. Now there's also a need to snapshot VMs for backup.<br />
+**Task outline**: Implement a new borgmatic hook for snapshotting KVM VM and including those snapshots in backups.<br />
+**Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/252) for design and implementation ideas. borgmatic already has three filesystem hooks (ZFS, Btrfs, and LVM) that work by snapshotting and injecting that snapshot directory into the backed up patterns, so a KVM hook could likely take a similar approach. One difference though is that the existing filesystem hooks don't implement anything for the `borgmatic restore` action, and it *may* make sense to implement `restore` for a KVM hook.
 
 Also see the [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/?type=all&state=open&milestone=0&project=0&assignee=0&labels=52).
 
