@@ -63,7 +63,6 @@ Currently we have 2 file selectors for files and folders due to limitations in Q
 Currently there is no way to change the Borg repository passphrase. See [this issue](https://github.com/borgbase/vorta/issues/303) for more.<br />
 **Possible mentors**: [@m3nu][m3nu]
 
-
 ### File selector dialog for excluded files and folders
 **Difficulty**: Small to Medium<br />
 **Length**: 90 hours<br />
@@ -99,7 +98,7 @@ Adjust the existing vorta code to use/work with the new dialog.<br />
 
 ### Expand built-in exclusions
 **Difficulty**: Easy<br />
-**Length**: 90 hours<br />
+**Length**: 25 hours<br />
 **Skills required**: Python, Qt, Regex, Linux<br />
 **Description**: Last year we added a new exclusion dialog. It allows to ship presets that users can easily exclude in their backups. E.g. to exclude all webdev files. This task would look into how to best add more built-in exclusions while keeping the proecess maintainable.<br />
 **Task outline**:
@@ -109,59 +108,14 @@ Implement any changes needed in Exclusion dialog<br />
 **Additional details**: See discussion [#1231](https://github.com/borgbase/vorta/discussions/1231) <br />
 **Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
 
-
-### Advanced borg command hooks
-**Difficulty**: Medium<br />
-**Length**: 175 hours<br />
-**Skills required**: Python, Unix, basic Qt<br />
-**Description**:
-Vorta already allows specifying a custom command before and after `borg create` is run. We would like to have a more versatile way to run custom commands for different hooks. For example some users want to mount a drive before every borg command and unmount it afterwards. There should be hooks for these use cases. The custom commands could also be able to modify the behaviour of Vorta, e.g. through their output or by settings environment variables. The Vorta community did already thought about different ways of implementing such a feature. <br />
-Our favourite one includes a script the user can configure that is called before and after every command. Vorta provides the script with information about the profile, repository and the hook the script is called for. The user can freely configure which commands the script executes for a given hook or set of arguments.<br />
-**Task outline**:
-Read [this thread][379]. Inform yourself about the use cases this feature might be able to help with.
-Plan out the details of how this feature should work.
-Implement GUI widget to configure the script.
-Write code that makes vorta run the script for each hook and provides it with the correct arguments.
-Write unittests for the implemented feature(s).
-Write script template that allows users to get started quickly with configuring custom commands for common use cases.
-Write documentation for this feature describing how to use it and how it works from a user perspective.<br />
-**Additional details**: See issue [#379][379]<br />
-**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
-
-[379]: https://github.com/borgbase/vorta/issues/379
-
 ### Other issues
 You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues).
-Discuss your ideas with you prospective mentors. Some possible options:
-
-- #1924 support BORG_EXIT_CODES=modern
-- #1918 add UI for borg key backup
-- #1852 RTL scripts support (a mentor with some experience with that would be good)
-
-
+Discuss your ideas with you prospective mentors.
 
 
 ## Borg
 
-### Infrastructure: Update shell completions and video update for Borg v2
-**Difficulty**: Easy<br />
-**Length**: 90 hours<br />
-**Skills required**: Python, Shell, reStructuredText<br />
-**Description**: For the next release of Borg, a few commands have changed subtly. This small task would update shell completions for popular shells, like Zsh. Borg's [website](https://borgbackup.readthedocs.io/en/stable/) shows a quick intro video that demonstrates how Borg works at a high level. There was already some work to automate the creation of this video, but still needs an update to cover the upcoming v2 release.<br />
-**Task outline**: Review existing completions and video and adjust and test them for Borg v2<br />
-**Additional details**: See [this issue](https://github.com/borgbackup/borg/issues/7011)<br />
-**Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
-
-### Comparison with other backup tools
-**Difficulty**: Easy<br />
-**Length**: 175 hours<br />
-**Skills required**: Unix, Shell, Google research<br />
-**Description**: This would help users decide on the backup tool to use. Naturally there is no single best option for all use cases. This large task includes less programming and more research and qualitative work. You may need to write some scripts for benchmarking.<br />
-**Task outline**: First step would be to determine the features to use for comparing. Then do qualitative research to find them for each backup tool. Finally set up a benchmarking process for quantitative comparison.<br />
-**Additional details**: Some work on this was already done for [our docs](https://docs.borgbase.com/setup/) and a [recent benchmark](https://github.com/borgbase/benchmarks).<br />
-**Possible mentors**: [@m3nu][m3nu], backup mentor: [@ThomasWaldmann][TW]
-
-Other issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
+Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
 
 ## Borgmatic
