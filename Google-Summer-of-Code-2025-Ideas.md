@@ -37,6 +37,13 @@ To start coding, see the existing contributor guides for each project and setup 
 Feel free to ask questions. On your journey you might encounter unclear, insufficient or missing documentation.
 Don't hesitate to point out the problems, so we can help you out as well as improve the documentation of our projects.
 
+## Mentors
+
+- @witten: Primary mentor for Borgmatic
+- @m3nu: Primar mentor for Vorta (out of office until mid-June)
+- @ThomasWaldmann: Mentor for Borg (backup mentor)
+- Backup mentors and reviewers: [@real-yfprojects](https://github.com/real-yfprojects), [@Hofer-Julian](https://github.com/Hofer-Julian)
+
 # Project Ideas
 
 These are tasks you can work on. **You can combine any number of tasks, so they add up to a full- or part time project.** You can also suggest your own tasks to supplement the ones below. Especially if they are related. Keep in mind that this is not about picking the easiest tasks, but learning something that will be useful later. It's best to pick tasks from a single project, so you can work with the same mentor the whole time. Stated lengths are preliminary approximations.
