@@ -42,7 +42,7 @@ Don't hesitate to point out the problems, so we can help you out as well as impr
 You will be working with the below maintainers to implement your projects and learn more about the daily tasks of maintaining an open source project. Please don't tag any mentors. We will see your comment or PR and someone will respond if you have a question.
 
 - @witten: Primary mentor for Borgmatic
-- @m3nu: Primary mentor for Vorta (out of office until mid-June)
+- @m3nu: Primary mentor for Vorta
 - @ThomasWaldmann: Mentor for Borg (backup mentor)
 - Backup mentors and reviewers: [@real-yfprojects](https://github.com/real-yfprojects), [@Hofer-Julian](https://github.com/Hofer-Julian)
 
