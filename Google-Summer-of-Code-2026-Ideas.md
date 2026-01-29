@@ -10,8 +10,9 @@ In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-b
 
 **Technologies used**: All projects use Python as main language. Vorta also relies on Qt for the GUI parts. The devops tasks use Ansible and Docker.
 
+**AI use**: Task durations assume the use of AI coding assistants. Accepted contributors can request a sponsored subscription if needed. While AI tools can accelerate implementation, contributors remain fully responsible for all code they submit. We expect contributors to invest additional time in understanding the codebase, making sound architectural decisions, and ensuring code quality—AI assistance doesn't replace critical thinking and careful review.
 
-# Join the Borg Collective for Google Summer of Code 2025
+# Join the Borg Collective for Google Summer of Code 2026
 
 GSoC is a program that allows students and open source beginners to learn contributing to an open-source project while receiving a stipend from Google, and mentorship from open-source software developers. For details about this year's GSoC, please refer to [this page](https://developers.google.com/open-source/gsoc/).
 
@@ -19,11 +20,11 @@ The Borg Collective is part of the Python Software Foundation. Please read about
 
 ## Getting Started
 
-1. Get in touch on [Github](https://github.com/borgbase/vorta/issues/2203) or [IRC](https://matrix.to/#/#vorta:matrix.org) and tell us that you are interested in one of our projects. This doesn't represent any commitment to apply as a contributor. You can choose to apply for a different project at any time.
+1. Get in touch on [Github](https://github.com/borgbase/vorta/issues/2364) and tell us that you are interested in one of our projects. This doesn't represent any commitment to apply as a contributor. You can choose to apply for a different project at any time.
 2. Select an easy issue which are tagged/labelled with `good first issue` and try solving it. (view such issues in each project: [Vorta](https://github.com/borgbase/vorta/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [Borg](https://github.com/borgbackup/borg/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [borgmatic](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/?type=all&state=open&milestone=0&project=0&assignee=0&labels=52)) This allows you to get to know the project and its source code. This helps you determining whether it suits you and whether you want to apply as a contributor. Solving an issue and opening a pull request (PR) for it will also be required for applying.
 3. Before working on an issue, please comment and make sure it's assigned to you, so no duplicate work is done. Also outline *how* you plan on solving the issue, so you are on the right track from the start. We can give you some hints on how to go about, but we also want to see how you manage on your own.
 4. Open a PR fixing the issue. We will then review it as usual. Don't feel discouraged if the reviewer requests changes to your PR. This doesn't question your skills. We just want the code to meet our (formal) standards.
-5. When you are sure that you want to apply as a contributor to one of our projects, it is time to discuss the [project ideas](#project-ideas) that you are interested in with your prospected mentors on [IRC/Matrix](https://matrix.to/#/#vorta:matrix.org). We will set up a private room with the relevant members. Make sure to communicate your current knowledge and expertise so that your prospected mentors can guide you adequately. After this step you should have a clear understanding of task you will apply for including expected results, tasks and steps towards that goal, time effort.
+5. When you are sure that you want to apply as a contributor to one of our projects, it is time to discuss the [project ideas](#project-ideas) that you are interested in with your prospected mentors. We will set up a private room with the relevant members. Make sure to communicate your current knowledge and expertise so that your prospected mentors can guide you adequately. After this step you should have a clear understanding of task you will apply for including expected results, tasks and steps towards that goal, time effort.
 6. Your prospective mentors will then help you with writing your application. It is very important to check in with them on your application before submitting. Else your likelihood of being accepted shrinks drastically. To get quick feedback it's best to share your application using something like Google Docs with comments enabled.
 
 During all steps communication is key. Talk to the mentors as well as other community members, take their feedback and advise into account.
@@ -44,7 +45,6 @@ You will be working with the below maintainers to implement your projects and le
 - @witten: Primary mentor for Borgmatic
 - @m3nu: Primary mentor for Vorta
 - @ThomasWaldmann: Mentor for Borg (backup mentor)
-- Backup mentors and reviewers: [@real-yfprojects](https://github.com/real-yfprojects), [@Hofer-Julian](https://github.com/Hofer-Julian)
 
 # Project Ideas
 
@@ -53,70 +53,83 @@ These are tasks you can work on. **You can combine any number of tasks, so they 
 
 ## Vorta
 
-### Unify file selector
+### Migrate translations to AI-based workflow
 **Difficulty**: Medium<br />
-**Length**: 90 hours<br />
-**Skills required**: Python, Qt<br />
+**Length**: 45 hours<br />
+**Skills required**: Python, Qt Linguist format, AI/LLM integration<br />
 **Description**:
-Currently we have 2 file selectors for files and folders due to limitations in Qt. This project would use a custom Qt file selector class to unify them.<br />
-**Possible mentors**: [@m3nu][m3nu]
-
-### Change repository password
-**Difficulty**: Medium<br />
-**Length**: 90 hours<br />
-**Skills required**: Python, Qt<br />
-**Description**:
-Currently there is no way to change the Borg repository passphrase. See [this issue](https://github.com/borgbase/vorta/issues/303) for more.<br />
-**Possible mentors**: [@m3nu][m3nu]
-
-### File selector dialog for excluded files and folders
-**Difficulty**: Small to Medium<br />
-**Length**: 90 hours<br />
-**Skills required**: Python, Qt<br />
-**Description**:
-This will allow users to use a file selector dialog to add excluded file paths. Instead of pasting or writing match expressions. See also [this issue](https://github.com/borgbase/vorta/issues/2144)<br />
-**Possible mentors**: [@m3nu][m3nu]
-
-### Speed up Extract dialog, better logging
-**Difficulty**: Medium<br />
-**Length**: 90 hours<br />
-**Skills required**: Python, Qt<br />
-**Description**:
-If there are hundreds of thousands of files, it can take a while for the Extract dialog to parse the list of files from Borg. This project would try to speed it up and also give better logging by removing the secondary logging below the Archive table. See [this](https://github.com/borgbase/vorta/issues/1570) related issue.<br />
-**Possible mentors**: [@m3nu][m3nu]
-
-
-### Error handling and report dialog/wizard
-**Difficulty**: Medium<br />
-**Length**: 90 hours<br />
-**Skills required**: Python, Qt, Unix<br />
-**Description**:
-There is already some code to catch errors and display a simple dialog. However it isn't used consistently.
-This task would add a dialog displaying the errors user friendly and a wizard for reporting an issue on Github. This task would also ensure we catch long Borg errors (maybe via return code). <br />
+Move translation management from Transifex to an AI-based workflow that keeps translations fully within our repository. This will reduce external dependencies, enable faster iteration on translations, and provide better context-aware translations. The project involves removing the existing Transifex integration, creating an AI translation skill that can parse Qt `.ts` files, generate context-aware translations, and maintain consistency across 13 supported languages.<br />
 **Task outline**:
-Get familiar with the kind of errors encountered in vorta and how they are handled.
-Plan out the use cases and the functionalities of the error dialog and report wizard.
-Draw a mockup of the new GUI.
-Implement the GUI as a Qt UI file.
-Do the coding needed to make the GUI functional.
-Adjust the existing vorta code to use/work with the new dialog.<br />
-**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+- Remove Transifex configuration and Makefile targets
+- Create skill to parse Qt `.ts` files and identify untranslated/fuzzy strings
+- Implement translation generation with full application context (UI location, backup terminology, style guide)
+- Add review/update capabilities and integrate with existing `translations-to-qm` workflow
+- Test translations in running application including RTL support (Arabic)<br />
+**Additional details**: See [#2359](https://github.com/borgbase/vorta/issues/2359)<br />
+**Possible mentors**: [@m3nu][m3nu]
 
-### Expand built-in exclusions
-**Difficulty**: Easy<br />
-**Length**: 25 hours<br />
-**Skills required**: Python, Qt, Regex, Linux<br />
-**Description**: Last year we added a new exclusion dialog. It allows to ship presets that users can easily exclude in their backups. E.g. to exclude all webdev files. This task would look into how to best add more built-in exclusions while keeping the proecess maintainable.<br />
+### Scheduler refactor with Jobs Store and Jobs View
+**Difficulty**: Medium to Hard<br />
+**Length**: 90 hours<br />
+**Skills required**: Python, Qt, SQLite/Peewee ORM<br />
+**Description**:
+Refactor Vorta's scheduler to improve reliability, maintainability, and user visibility into scheduled and past jobs. This involves adding a persistent jobs store to track pending/scheduled jobs that survive restarts, separating scheduling, execution, and state management into focused components, and adding a new Jobs View UI.<br />
 **Task outline**:
-Research exclusion patterns that would be useful to include
-Suggest ways to ship them in Vorta, but also keep them updated
-Implement any changes needed in Exclusion dialog<br />
-**Additional details**: See discussion [#1231](https://github.com/borgbase/vorta/discussions/1231) <br />
-**Possible mentors**: [@real-yfprojects][real-yfprojects], [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+- Add a database model to track pending/scheduled jobs, skipped jobs with reasons, and link between scheduled intent and execution results
+- Split the current `VortaScheduler` (532 lines) into focused components for scheduling, execution, and state management
+- Create new Jobs page showing pending and completed jobs with filtering by profile, repository, job type, and status
+- Improve reliability by addressing QTimer limitations and race conditions<br />
+**Additional details**: See [#2360](https://github.com/borgbase/vorta/issues/2360)<br />
+**Possible mentors**: [@m3nu][m3nu], [@real-yfprojects][real-yfprojects]
+
+### Refactor views layer with BaseTab and ViewModel
+**Difficulty**: Medium<br />
+**Length**: 90 hours<br />
+**Skills required**: Python, Qt, Software Architecture<br />
+**Description**:
+Comprehensive refactoring of the views layer to reduce code duplication (~200-250 lines of duplicated boilerplate), improve maintainability, and establish clearer architectural patterns. This includes creating a BaseTab class, adding a ViewModel layer, and reorganizing dialogs.<br />
+**Task outline**:
+- Create `BaseTab` class that manages signal connections with automatic cleanup and provides template methods
+- Replace `BackupProfileMixin` with proper dependency injection for better testability
+- Add ViewModel layer (e.g., `RepoTabViewModel`) to handle data transformation, validation, and persistence
+- Split large tabs like `ArchiveTab` (900+ lines) into smaller focused components
+- Reorganize dialogs into logical subfolders<br />
+**Additional details**: See [#2361](https://github.com/borgbase/vorta/issues/2361)<br />
+**Possible mentors**: [@m3nu][m3nu], [@real-yfprojects][real-yfprojects], [@Hofer-Julian][Hofer-Julian]
+
+### Add comprehensive type annotations
+**Difficulty**: Medium<br />
+**Length**: 45 hours<br />
+**Skills required**: Python, mypy, Type Systems<br />
+**Description**:
+Add comprehensive type annotations throughout the Vorta codebase and enforce type checking via CI. Currently only ~22% of files import `typing` and ~32% have actual type hints. This will improve code quality, catch bugs earlier, enable better IDE support, and make the codebase more maintainable.<br />
+**Task outline**:
+- Configure mypy with appropriate settings for gradual adoption
+- Add type stubs for dependencies (PyQt6-stubs, types-peewee)
+- Add type checking to CI and pre-commit hooks
+- Systematically add type annotations starting with core modules (`store/`, `network_status/`), then Borg layer, then views layer
+- Add `py.typed` marker for package type information<br />
+**Additional details**: See [#2362](https://github.com/borgbase/vorta/issues/2362)<br />
+**Possible mentors**: [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+
+### Review and document Flatpak sandboxing issues
+**Difficulty**: Easy to Medium<br />
+**Length**: 22.5 hours<br />
+**Skills required**: Linux, Flatpak, D-Bus, Documentation<br />
+**Description**:
+Systematically review, test, and document known Flatpak sandboxing issues that affect Vorta users, and identify workarounds where possible. Issues include FUSE/mounting problems, D-Bus and keyring access, filesystem access, network/DNS issues, and theme/UI problems.<br />
+**Task outline**:
+- Review and reproduce ~15 known Flatpak-related issues on recent distros
+- Document which issues are still reproducible and identify root causes (sandbox permissions vs. code issues)
+- Document workarounds and test Flatseal permission overrides
+- Propose manifest changes to flathub/com.borgbase.Vorta if needed
+- Create user-facing documentation for Flatpak-specific troubleshooting<br />
+**Additional details**: See [#2363](https://github.com/borgbase/vorta/issues/2363)<br />
+**Possible mentors**: [@m3nu][m3nu]
 
 ### Other issues
-You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues).
-Discuss your ideas with you prospective mentors.
+You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues) tagged with [`type:enhancement`](https://github.com/borgbase/vorta/issues?q=is%3Aissue+is%3Aopen+label%3Atype%3Aenhancement).
+Discuss your ideas with your prospective mentors.
 
 
 ## Borg
