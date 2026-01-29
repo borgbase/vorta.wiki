@@ -53,21 +53,6 @@ These are tasks you can work on. **You can combine any number of tasks, so they 
 
 ## Vorta
 
-### Migrate translations to AI-based workflow
-**Difficulty**: Medium<br />
-**Length**: 45 hours<br />
-**Skills required**: Python, Qt Linguist format, AI/LLM integration<br />
-**Description**:
-Move translation management from Transifex to an AI-based workflow that keeps translations fully within our repository. This will reduce external dependencies, enable faster iteration on translations, and provide better context-aware translations. The project involves removing the existing Transifex integration, creating an AI translation skill that can parse Qt `.ts` files, generate context-aware translations, and maintain consistency across 13 supported languages.<br />
-**Task outline**:
-- Remove Transifex configuration and Makefile targets
-- Create skill to parse Qt `.ts` files and identify untranslated/fuzzy strings
-- Implement translation generation with full application context (UI location, backup terminology, style guide)
-- Add review/update capabilities and integrate with existing `translations-to-qm` workflow
-- Test translations in running application including RTL support (Arabic)<br />
-**Additional details**: See [#2359](https://github.com/borgbase/vorta/issues/2359)<br />
-**Possible mentors**: [@m3nu][m3nu]
-
 ### Scheduler refactor with Jobs Store and Jobs View
 **Difficulty**: Medium to Hard<br />
 **Length**: 90 hours<br />
@@ -80,7 +65,7 @@ Refactor Vorta's scheduler to improve reliability, maintainability, and user vis
 - Create new Jobs page showing pending and completed jobs with filtering by profile, repository, job type, and status
 - Improve reliability by addressing QTimer limitations and race conditions<br />
 **Additional details**: See [#2360](https://github.com/borgbase/vorta/issues/2360)<br />
-**Possible mentors**: [@m3nu][m3nu], [@real-yfprojects][real-yfprojects]
+**Possible mentors**: [@m3nu][m3nu]
 
 ### Refactor views layer with BaseTab and ViewModel
 **Difficulty**: Medium<br />
@@ -95,7 +80,7 @@ Comprehensive refactoring of the views layer to reduce code duplication (~200-25
 - Split large tabs like `ArchiveTab` (900+ lines) into smaller focused components
 - Reorganize dialogs into logical subfolders<br />
 **Additional details**: See [#2361](https://github.com/borgbase/vorta/issues/2361)<br />
-**Possible mentors**: [@m3nu][m3nu], [@real-yfprojects][real-yfprojects], [@Hofer-Julian][Hofer-Julian]
+**Possible mentors**: [@m3nu][m3nu]
 
 ### Add comprehensive type annotations
 **Difficulty**: Medium<br />
@@ -110,7 +95,22 @@ Add comprehensive type annotations throughout the Vorta codebase and enforce typ
 - Systematically add type annotations starting with core modules (`store/`, `network_status/`), then Borg layer, then views layer
 - Add `py.typed` marker for package type information<br />
 **Additional details**: See [#2362](https://github.com/borgbase/vorta/issues/2362)<br />
-**Possible mentors**: [@m3nu][m3nu], [@Hofer-Julian][Hofer-Julian]
+**Possible mentors**: [@m3nu][m3nu]
+
+### Migrate translations to AI-based workflow
+**Difficulty**: Medium<br />
+**Length**: 45 hours<br />
+**Skills required**: Python, Qt Linguist format, AI/LLM integration<br />
+**Description**:
+Move translation management from Transifex to an AI-based workflow that keeps translations fully within our repository. This will reduce external dependencies, enable faster iteration on translations, and provide better context-aware translations. The project involves removing the existing Transifex integration, creating an AI translation skill that can parse Qt `.ts` files, generate context-aware translations, and maintain consistency across 13 supported languages.<br />
+**Task outline**:
+- Remove Transifex configuration and Makefile targets
+- Create skill to parse Qt `.ts` files and identify untranslated/fuzzy strings
+- Implement translation generation with full application context (UI location, backup terminology, style guide)
+- Add review/update capabilities and integrate with existing `translations-to-qm` workflow
+- Test translations in running application including RTL support (Arabic)<br />
+**Additional details**: See [#2359](https://github.com/borgbase/vorta/issues/2359)<br />
+**Possible mentors**: [@m3nu][m3nu]
 
 ### Review and document Flatpak sandboxing issues
 **Difficulty**: Easy to Medium<br />
@@ -177,19 +177,9 @@ Also see the [good first issues](https://projects.torsion.org/borgmatic-collecti
 ## DevOps and Packaging
 For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) and [Ansible role](https://github.com/borgbase/ansible-role-borgbackup)
 
-### Update Ansible role for new Borgmatic config file format
+### Add more validations to Molecule tests
 **Difficulty**: Medium<br />
-**Length**: 90 hours<br />
-**Skills required**: Ansible, Docker, Linux<br />
-**Description**: Borgmatic's config file format has rapidly changed and our Ansible role hasn't fully caught up yet. This project would work on adding the new file format as template, adjust testing and add a condition on when to use which version. Also address smaller issues related to recent Borgmatic updates, like database hooks.<br />
-**Task outline**: Research how verification is done at similar projects. Then make a list of things we like to test. Then see which ones we *can* test in the context of a Docker test.<br />
-**Additional details**: See [this issue](https://github.com/borgbase/ansible-role-borgbackup/issues/145) for more.<br />
-**Possible mentors**: [@m3nu][m3nu]
-
-
-### Add more validations to Molecule tests (low priority)
-**Difficulty**: Medium<br />
-**Length**: 90 hours<br />
+**Length**: 45 hours<br />
 **Skills required**: Ansible, Molecule, Docker, Linux<br />
 **Description**: We already use Molecule to test this role, but only do a few basic validations. This task would add more validations and maybe run a local backup to make sure the role works well.<br />
 **Task outline**: Research how verification is done at similar projects. Then make a list of things we like to test. Then see which ones we *can* test in the context of a Docker test.<br />
