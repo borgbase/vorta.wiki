@@ -152,7 +152,7 @@ borgbackup is primarily a POSIX backup software. Windows is quite different, but
 - other "os: windows" tickets
 
 **Additional details**: See [windows tickets](https://github.com/borgbackup/borg/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22os%3A%20windows%22)<br />
-**Possible mentors**: ? (primary mentor), [@ThomasWaldmann][ThomasWaldmann] (backup mentor)
+**Possible mentors**: ? (primary mentor), [@ThomasWaldmann](https://github.com/ThomasWaldmann) (backup mentor)
 
 ### Chunker improvements
 **Difficulty**: ?<br />
@@ -168,8 +168,8 @@ borgbackup has 2 "buzhash" CDC chunkers currently (32bit [legacy] and 64bit [new
 - security: avoid fingerprinting and other attacks on the chunker
 - rip out the borg.chunkers package from borg and create a borgchunk separate project with own tests and documentation
 
-**Additional details**: See [#9280](https://github.com/borgbackup/borg/issues/9280) <br />
-**Possible mentors**: ? (primary mentor), [@ThomasWaldmann][ThomasWaldmann] (backup mentor)
+**Additional details**: See [#9280](https://github.com/borgbackup/borg/issues/9280) and [chunker tickets](https://github.com/borgbackup/borg/issues?q=state%3Aopen%20label%3A%22c%3A%20chunker%22) <br />
+**Possible mentors**: ? (primary mentor), [@ThomasWaldmann](https://github.com/ThomasWaldmann) (backup mentor)
 
 ## Borgmatic
 
