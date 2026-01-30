@@ -138,6 +138,23 @@ Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aope
 
 (WIP: i am adding 2 ideas here now ...)
 
+### Improve Windows platform support
+**Difficulty**: ?<br />
+**Length**: ?<br />
+**Skills required**: Windows, Python, filesystem<br />
+**Description**:
+borgbackup is primarily a POSIX backup software. Windows is quite different, but some stuff is working already. To be really usable, quite some work by a Windows developer is required.
+<br />
+**Task outline**:
+- drive letters?
+- better Windows metadata support for create / extract
+- support for ssh: remote repositories
+- FUSE support (borg mount)
+- improve test suite / windows CI
+- other "os: windows" tickets
+**Additional details**: See [windows tickets](https://github.com/borgbackup/borg/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22os%3A%20windows%22) <br />
+**Possible mentors**: ? (primary mentor), [@ThomasWaldmann][ThomasWaldmann] (backup mentor)
+
 ## Borgmatic
 
 ### Wrap all Borg sub-commands with borgmatic actions
