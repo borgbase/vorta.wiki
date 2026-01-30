@@ -136,6 +136,7 @@ Discuss your ideas with your prospective mentors.
 
 Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
+(WIP: i am adding 2 ideas here now ...)
 
 ## Borgmatic
 
