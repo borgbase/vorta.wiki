@@ -139,7 +139,7 @@ Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aope
 ### Improve Windows platform support
 **Difficulty**: ?<br />
 **Length**: ?<br />
-**Skills required**: Windows, Python, filesystem<br />
+**Skills required**: Windows, Python, filesystem, pytest<br />
 **Description**:
 borgbackup is primarily a POSIX backup software. Windows is quite different, but some stuff is working already. To be really usable, quite some work by a Windows developer is required.
 <br />
@@ -157,7 +157,7 @@ borgbackup is primarily a POSIX backup software. Windows is quite different, but
 ### Chunker improvements
 **Difficulty**: ?<br />
 **Length**: ?<br />
-**Skills required**: Cython, Python, math/crypto/security/algorithms<br />
+**Skills required**: Cython, Python, pytest, math/crypto/security/algorithms<br />
 **Description**:
 borgbackup has 2 "buzhash" CDC chunkers currently (32bit [legacy] and 64bit [new]), but there was quite some new research in past years with improved chunking algorithms. These need to be evaluated and added.
 <br />
