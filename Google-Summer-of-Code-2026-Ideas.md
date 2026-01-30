@@ -136,8 +136,6 @@ Discuss your ideas with your prospective mentors.
 
 Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
-(WIP: i am adding 2 ideas here now ...)
-
 ### Improve Windows platform support
 **Difficulty**: ?<br />
 **Length**: ?<br />
@@ -152,7 +150,25 @@ borgbackup is primarily a POSIX backup software. Windows is quite different, but
 - FUSE support (borg mount)
 - improve test suite / windows CI
 - other "os: windows" tickets
-**Additional details**: See [windows tickets](https://github.com/borgbackup/borg/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22os%3A%20windows%22) <br />
+
+**Additional details**: See [windows tickets](https://github.com/borgbackup/borg/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22os%3A%20windows%22)<br />
+**Possible mentors**: ? (primary mentor), [@ThomasWaldmann][ThomasWaldmann] (backup mentor)
+
+### Chunker improvements
+**Difficulty**: ?<br />
+**Length**: ?<br />
+**Skills required**: Cython, Python, math/crypto/security/algorithms<br />
+**Description**:
+borgbackup has 2 "buzhash" CDC chunkers currently (32bit [legacy] and 64bit [new]), but there was quite some new research in past years with improved chunking algorithms. These need to be evaluated and added.
+<br />
+**Task outline**:
+- evaluate modern chunking algorithms (fastcdc, ultracdc, ...)
+- implement chunking algorithms for usage within borg (chunker written in Cython or from suitable, well-maintained existing external package, tests, interface with existing borg code)
+- evaluate deduplication and throughput performance
+- security: avoid fingerprinting and other attacks on the chunker
+- rip out the borg.chunkers package from borg and create a borgchunk separate project with own tests and documentation
+
+**Additional details**: See [#9280](https://github.com/borgbackup/borg/issues/9280) <br />
 **Possible mentors**: ? (primary mentor), [@ThomasWaldmann][ThomasWaldmann] (backup mentor)
 
 ## Borgmatic
