@@ -166,7 +166,7 @@ borgbackup has 2 "buzhash" CDC chunkers currently (32bit [legacy] and 64bit [new
 - implement chunking algorithms for usage within borg (chunker written in Cython or from suitable, well-maintained existing external package, tests, interface with existing borg code)
 - evaluate deduplication and throughput performance
 - security: avoid fingerprinting and other attacks on the chunker
-- rip out the borg.chunkers package from borg and create a borgchunk separate project with own tests and documentation
+- rip out the borg.chunkers package from borg and create a separate borgchunk project with own tests and documentation
 
 **Additional details**: See [#9280](https://github.com/borgbackup/borg/issues/9280) and [chunker tickets](https://github.com/borgbackup/borg/issues?q=state%3Aopen%20label%3A%22c%3A%20chunker%22) <br />
 **Possible mentors**: ? (primary mentor), [@ThomasWaldmann](https://github.com/ThomasWaldmann) (backup mentor)
