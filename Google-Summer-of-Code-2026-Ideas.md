@@ -136,40 +136,41 @@ Discuss your ideas with your prospective mentors.
 
 Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
-### Improve Windows platform support
-**Difficulty**: ?<br />
-**Length**: ?<br />
-**Skills required**: Windows, Python, filesystem, pytest<br />
-**Description**:
-borgbackup is primarily a POSIX backup software. Windows is quite different, but some stuff is working already. To be really usable, quite some work by a Windows developer is required.
-<br />
-**Task outline**:
-- drive letters?
-- better Windows metadata support for create / extract
-- support for ssh: remote repositories
-- FUSE support (borg mount)
-- improve test suite / windows CI
-- other "os: windows" tickets
+### Improve Windows Platform Support for BorgBackup
 
-**Additional details**: See [windows tickets](https://github.com/borgbackup/borg/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22os%3A%20windows%22)<br />
-**Possible mentors**: ? (primary mentor), [@ThomasWaldmann](https://github.com/ThomasWaldmann) (backup mentor)
+**Difficulty:** Medium-Hard  
+**Length:** 175 hours  
+**Skills required:** Windows, Python, Filesystem APIs, pytest, CI/CD  
+**Description:** BorgBackup is primarily POSIX-oriented backup software. While basic Windows functionality exists, significant work is needed to make it truly usable on Windows. This project focuses on improving Windows-specific features including drive letter handling, metadata support, SSH remote repositories, FUSE mounting, and CI infrastructure.  
+**Task outline:**
 
-### Chunker improvements
-**Difficulty**: ?<br />
-**Length**: ?<br />
-**Skills required**: Cython, Python, pytest, math/crypto/security/algorithms<br />
-**Description**:
-borgbackup has 2 "buzhash" CDC chunkers currently (32bit [legacy] and 64bit [new]), but there was quite some new research in past years with improved chunking algorithms. These need to be evaluated and added.
-<br />
-**Task outline**:
-- evaluate modern chunking algorithms (fastcdc, ultracdc, ...)
-- implement chunking algorithms for usage within borg (chunker written in Cython or from suitable, well-maintained existing external package, tests, interface with existing borg code)
-- evaluate deduplication and throughput performance
-- security: avoid fingerprinting and other attacks on the chunker
-- rip out the borg.chunkers package from borg and create a separate borgchunk project with own tests and documentation
+- **Drive letter support** - Properly handle Windows drive letters in paths and repository URLs (#9279, #4731)
+- **Windows metadata support** - Implement birthtime/ctime handling (#8730), fix mode/permissions (#7191), implement real users/groups (#7192), handle inherited ACEs in ACLs (#1341)
+- **SSH remote repository support** - Implement and test `ssh://` repository access on Windows (#7261)
+- **FUSE support** - Investigate and implement `borg mount` functionality on Windows using WinFsp or similar (#2316)
+- **Test suite and CI improvements** - Re-enable Windows CI (#8474), fix spurious test failures (#7616, #6195), resolve path normalization issues (#7120)
+- **Additional Windows fixes** - Handle Ctrl-C/SIGINT properly (#7196), fix files-cache with ctime/inode (#7193), character mapping for invalid filenames (#7294)
 
-**Additional details**: See [#9280](https://github.com/borgbackup/borg/issues/9280) and [chunker tickets](https://github.com/borgbackup/borg/issues?q=state%3Aopen%20label%3A%22c%3A%20chunker%22) <br />
-**Possible mentors**: ? (primary mentor), [@ThomasWaldmann](https://github.com/ThomasWaldmann) (backup mentor)
+**Additional details:** There are currently 24 open issues labeled "os: windows" in the Borg repository. Key tracking issues include #983 (Windows roadmap) and #4466 (Windows maintainers wanted). See [all Windows issues](https://github.com/borgbackup/borg/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22os%3A%20windows%22).  
+**Possible mentors:** Primary mentor TBD, @ThomasWaldmann (backup)
+
+### Modern Chunking Algorithms for BorgBackup
+
+**Difficulty:** Medium-Hard  
+**Length:** 175 hours  
+**Skills required:** Python, Cython, Algorithms, Security fundamentals, Research evaluation  
+**Description:** Evaluate and implement modern content-defined chunking algorithms (FastCDC, UltraCDC, etc.) for BorgBackup, with a focus on deduplication efficiency, throughput performance, and security against fingerprinting attacks. The final deliverable includes extracting the chunker code into a standalone `borgchunk` library with comprehensive tests and documentation.  
+**Task outline:**  
+- Research and evaluate modern CDC algorithms (FastCDC, UltraCDC, Gear, etc.) based on academic papers and existing implementations
+- Benchmark candidate algorithms for deduplication ratio and throughput on representative datasets
+- Implement selected chunking algorithm(s) in Cython, following the existing buzhash/buzhash64 patterns
+- Integrate new chunker(s) with BorgBackup's existing interfaces and test infrastructure
+- Analyze and mitigate security concerns (fingerprinting attacks, predictable chunk boundaries)
+- Extract `borg.chunkers` into a standalone `borgchunk` package with its own test suite and documentation
+- Document performance characteristics and provide guidance for algorithm selection
+
+**Additional details:** This project builds on the recent Cython conversion of buzhash32/64 chunkers. It does not require deep knowledge of the Borg codebase but benefits from background in algorithms, cryptography, and security. Practical experimentation and paper evaluation are key components.  
+**Possible mentors:** @ThomasWaldmann (backup), primary mentor TBD
 
 ## Borgmatic
 
