@@ -136,6 +136,23 @@ Discuss your ideas with your prospective mentors.
 
 Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) and [good first issue](https://github.com/borgbackup/borg/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22)
 
+### Borg packs feature
+
+**Difficulty:** Hard
+**Length:** 175h  
+**Skills required:** Software architecture, Python, pytest, CI/CD  
+**Description:** BorgBackup (master branch == borg2) is currently storing each chunk separately, which is simple, but bad for performance and efficiency. This needs to be changed so that packs of chunks are stored and efficiently dealt with.
+
+**Task outline:**
+
+- **Pack format design**
+- **Indexing**
+- **Compaction**
+- **Checking**
+
+**Possible mentors:** @ThomasWaldmann (primary), Secondary mentor TBD
+
+
 ### Improve Windows Platform Support for BorgBackup
 
 **Difficulty:** Medium-Hard  
