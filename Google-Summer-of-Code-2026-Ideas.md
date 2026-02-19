@@ -139,7 +139,7 @@ Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aope
 ### Borg packs feature
 
 **Difficulty:** Hard  
-**Length:** 175h  
+**Length:** 175 hours  
 **Skills required:** Software architecture, Python, pytest, CI/CD  
 **Description:** BorgBackup (master branch == borg2) is currently storing each chunk separately, which is simple, but bad for performance and efficiency. This needs to be changed so that packs of chunks are stored and efficiently dealt with.
 
@@ -149,6 +149,8 @@ Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aope
 - **Indexing**
 - **Compaction**
 - **Checking**
+
+**Additional Details:** https://github.com/borgbackup/borg/issues/8572
 
 **Possible mentors:** @ThomasWaldmann (primary), Secondary mentor TBD
 
