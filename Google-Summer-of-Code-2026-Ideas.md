@@ -3,7 +3,6 @@
 This idea page is for multiple Borg-related projects listed below. In short what each project does:
 
 - **Borg** is a Python-based file backup tool. It can also compress, encrypt/authenticate and deduplicate the data. [Repository for Borg](https://github.com/borgbackup/borg/)
-- **Borgmatic** is a CLI wrapper for it that keeps settings and runs pre- and post-backup tasks. It basically helps manage your Borg repos, settings and tasks that go with it. It also deals with monitoring. [Repository for Borgmatic](https://projects.torsion.org/borgmatic-collective/borgmatic)
 - **Vorta** is a desktop GUI for Borg. It sits in your task bar and runs backups in the background. You can also use it to view and restore different versions of your files. Vorta officially supports Linux and MacOS while the community is currently testing running vorta on Windows. Our latest release was downloaded over 9000 times via flathub or the MacOS installer. However many users install Vorta from the package repository of their Linux distribution. [Repository for Vorta](https://github.com/borgbase/vorta/)
 
 In addition we have an [Ansible role](https://github.com/borgbase/ansible-role-borgbackup) and a [Docker image](https://github.com/borgmatic-collective/docker-borgmatic) to make installing Borg and Borgmatic easier on servers.
@@ -21,7 +20,7 @@ The Borg Collective is part of the Python Software Foundation. Please read about
 ## Getting Started
 
 1. Get in touch on [Github](https://github.com/borgbase/vorta/issues/2364) and tell us that you are interested in one of our projects. This doesn't represent any commitment to apply as a contributor. You can choose to apply for a different project at any time.
-2. Select an easy issue which are tagged/labelled with `good first issue` and try solving it. (view such issues in each project: [Vorta](https://github.com/borgbase/vorta/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [Borg](https://github.com/borgbackup/borg/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [borgmatic](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/?type=all&state=open&milestone=0&project=0&assignee=0&labels=52)) This allows you to get to know the project and its source code. This helps you determining whether it suits you and whether you want to apply as a contributor. Solving an issue and opening a pull request (PR) for it will also be required for applying.
+2. Select an easy issue which are tagged/labelled with `good first issue` and try solving it. (view such issues in each project: [Vorta](https://github.com/borgbase/vorta/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22), [Borg](https://github.com/borgbackup/borg/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). This allows you to get to know the project and its source code. This helps you determining whether it suits you and whether you want to apply as a contributor. Solving an issue and opening a pull request (PR) for it will also be required for applying.
 3. Before working on an issue, please comment and make sure it's assigned to you, so no duplicate work is done. Also outline *how* you plan on solving the issue, so you are on the right track from the start. We can give you some hints on how to go about, but we also want to see how you manage on your own.
 4. Open a PR fixing the issue. We will then review it as usual. Don't feel discouraged if the reviewer requests changes to your PR. This doesn't question your skills. We just want the code to meet our (formal) standards.
 5. When you are sure that you want to apply as a contributor to one of our projects, it is time to discuss the [project ideas](#project-ideas) that you are interested in with your prospected mentors. We will set up a private room with the relevant members. Make sure to communicate your current knowledge and expertise so that your prospected mentors can guide you adequately. After this step you should have a clear understanding of task you will apply for including expected results, tasks and steps towards that goal, time effort.
@@ -33,7 +32,6 @@ You can find more information about the process alongside tips on the [website o
 To start coding, see the existing contributor guides for each project and setup your development environment:
 - [Vorta](https://vorta.borgbase.com/contributing/)
 - [Borg Backup](https://borgbackup.readthedocs.io/en/stable/development.html)
-- [Borgmatic](https://torsion.org/borgmatic/#support-and-contributing)
 
 Feel free to ask questions. On your journey you might encounter unclear, insufficient or missing documentation.
 Don't hesitate to point out the problems, so we can help you out as well as improve the documentation of our projects.
@@ -42,7 +40,6 @@ Don't hesitate to point out the problems, so we can help you out as well as impr
 
 You will be working with the below maintainers to implement your projects and learn more about the daily tasks of maintaining an open source project. Please don't tag any mentors. We will see your comment or PR and someone will respond if you have a question.
 
-- @witten: Primary mentor for Borgmatic
 - @m3nu: Primary mentor for Vorta
 - @ThomasWaldmann: Mentor for Borg (backup mentor)
 
@@ -190,43 +187,6 @@ Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aope
 
 **Additional details:** This project builds on the recent Cython conversion of buzhash32/64 chunkers. It does not require deep knowledge of the Borg codebase but benefits from background in algorithms, cryptography, and security. Practical experimentation and paper evaluation are key components.  
 **Possible mentors:** @ThomasWaldmann (backup), primary mentor TBD
-
-## Borgmatic
-
-### Wrap all Borg sub-commands with borgmatic actions
-**Difficulty**: Easy<br />
-**Length**: 90 hours<br />
-**Skills required**: Python, Linux<br />
-**Description**: borgmatic is effectively a wrapper around Borg backup, providing additional features like a configuration file, database integration, etc. But borgmatic only wraps a fraction of the sub-commands that Borg provides. And for those that it does wrap, it doesn't necessarily support all command-line flags as borgmatic options. Users can always drop back down to running Borg directly for those missing sub-commands (or use the `borgmatic borg` action), but that doesn't provide all the conveniences of borgmatic and its configuration file.<br />
-**Task outline**: Implement borgmatic actions for all Borg sub-commands that are not yet implemented. For each Borg flag within those sub-commands, decide whether it makes sense to add a new borgmatic configuration option for it—or whether it would be more appropriate as a borgmatic action command-line flag. Also as part of this work, consider implementing missing flags/options on existing borgmatic actions.<br />
-**Additional details**: Not all Borg sub-commands make sense to wrap. For instance, Borg invokes `borg serve` internally, and there's likely not a good use case for running it via borgmatic. Similarly, some Borg flags like `--info` and `--debug` shouldn't be exposed directly via borgmatic configuration options or command-line flags, because borgmatic uses them implicitly (e.g. via `--verbosity`) without exposing them to the end-user. But at the risk of creeping scope, it would be a good idea to look through the [ticket backlog](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/) when implementing this project, as there may be tickets for adding individual actions that could be implemented as part of this effort. Potential examples: [#825](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/825), [#610](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/610), and [#345](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/345).<br />
-
-### MySQL/MariaDB database directory format support
-**Difficulty**: Medium<br />
-**Length**: 80 hours<br />
-**Skills required**: Python, Linux, MySQL/MariaDB<br />
-**Description**: Today borgmatic supports dumping MySQL/MariaDB databases directly to Borg for backup purposes and also restoring them directly from Borg. However, borgmatic does not support the MySQL/MariaDB `directory` format for database dumps currently.<br />
-**Task outline**: Implement a new `directory` value (or maybe `tab`?) for the existing MySQL/MariaDB `format` configuration options. When that's set, pass the relevant option (`--tab=...`?) to `mysqldump` so that database dumps are dumped into a directory instead of as a single file. Note that this will have to bypass the existing streaming to named pipe logic since a directory can't be streamed that way. Also note that there are separate MySQL and MariaDB hooks, which would both need similar updates to support this feature.<br />
-**Additional details**: Look at the existing PostgreSQL and SQLite hooks for examples of database hooks that support both streaming database dumps and non-streaming directory format database dumps. You can probably take a similar approach with this MySQL/MariaDB work. Also see [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/816).
-
-### Docker/Podman container backups
-**Difficulty**: Medium<br />
-**Length**: 120 hours<br />
-**Skills required**: Python, Linux, Docker/Podman<br />
-**Description**: borgmatic has a variety of hooks for dumping non-filesystem data sources like databases, but now there's also a need to dump containers or container volumes for backup.<br />
-**Task outline**: Implement a new borgmatic hook or multiple hooks for dumping and restoring containers or container volumes. Test against both Docker and Podman.<br />
-**Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/685) for design and implementation ideas, and check out the related linked tickets there for prior discussion on the general topic of borgmatic and container backups.
-
-### KVM snapshot backups
-**Difficulty**: Medium<br />
-**Length**: 100 hours<br />
-**Skills required**: Python, Linux, KVM/libvirt<br />
-**Description**: borgmatic has a variety of hooks for dumping data sources like databases and filesystem snapshots. Now there's also a need to snapshot VMs for backup.<br />
-**Task outline**: Implement a new borgmatic hook for snapshotting KVM VM and including those snapshots in backups.<br />
-**Additional details**: See [the ticket](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/252) for design and implementation ideas. borgmatic already has three filesystem hooks (ZFS, Btrfs, and LVM) that work by snapshotting and injecting that snapshot directory into the backed up patterns, so a KVM hook could likely take a similar approach. One difference though is that the existing filesystem hooks don't implement anything for the `borgmatic restore` action, and it *may* make sense to implement `restore` for a KVM hook.
-
-Also see the [good first issues](https://projects.torsion.org/borgmatic-collective/borgmatic/issues/?type=all&state=open&milestone=0&project=0&assignee=0&labels=52).
-
 
 ## DevOps and Packaging
 For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) and [Ansible role](https://github.com/borgbase/ansible-role-borgbackup)
