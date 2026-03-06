@@ -41,7 +41,7 @@ Don't hesitate to point out the problems, so we can help you out as well as impr
 You will be working with the below maintainers to implement your projects and learn more about the daily tasks of maintaining an open source project. Please don't tag any mentors. We will see your comment or PR and someone will respond if you have a question.
 
 - @m3nu: Primary mentor for Vorta
-- @ThomasWaldmann: Mentor for Borg (backup mentor)
+- @ThomasWaldmann: Primary or backup mentor for Borg Backup
 
 # Project Ideas
 
@@ -186,7 +186,7 @@ Issues tagged [help wanted](https://github.com/borgbackup/borg/issues?q=is%3Aope
 - Document performance characteristics and provide guidance for algorithm selection
 
 **Additional details:** This project builds on the recent Cython conversion of buzhash32/64 chunkers. It does not require deep knowledge of the Borg codebase but benefits from background in algorithms, cryptography, and security. Practical experimentation and paper evaluation are key components.  
-**Possible mentors:** @ThomasWaldmann (backup), primary mentor TBD
+**Possible mentors:** Primary mentor TBD, @ThomasWaldmann (backup)
 
 ## DevOps and Packaging
 For the [Borg+Borgmatic Docker image](https://github.com/borgmatic-collective/docker-borgmatic) and [Ansible role](https://github.com/borgbase/ansible-role-borgbackup)
