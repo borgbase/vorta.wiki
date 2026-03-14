@@ -124,6 +124,21 @@ Systematically review, test, and document known Flatpak sandboxing issues that a
 **Additional details**: See [#2363](https://github.com/borgbase/vorta/issues/2363)<br />
 **Possible mentors**: [@m3nu][m3nu]
 
+### Consolidate tests
+**Difficulty**: Medium<br />
+**Length**: 45 hours<br />
+**Description**:
+The test setup has accumulated complexity: nox wraps pytest just to install a specific Borg version, redundant tests exist in both
+tests/unit/ and tests/integration/ (mocked vs real Borg), two separate conftest.py files duplicate fixtures (init_db, choose_file_dialog,
+archive_env), and a shell script generates two separate CI matrices. The unit/integration directory split doesn't reflect the actual test
+categories well — many "unit" tests drive the full Qt UI stack with mocked Borg, not true unit tests.<br />
+**Task outline**:
+- Remove nox
+- flatten tests/unit/ + tests/integration/ into tests/
+- consolidate conftest files
+- use @pytest.mark.needs_borg to categorize tests
+- Review CI, possible remove generate-matrix.sh
+
 ### Other issues
 You can also come up with own ideas to implement or choose to solve any other existing [issue](https://github.com/borgbase/vorta/issues) tagged with [`type:enhancement`](https://github.com/borgbase/vorta/issues?q=is%3Aissue+is%3Aopen+label%3Atype%3Aenhancement).
 Discuss your ideas with your prospective mentors.
